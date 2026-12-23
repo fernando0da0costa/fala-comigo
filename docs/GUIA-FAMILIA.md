@@ -1,0 +1,60 @@
+# Guia para a família
+
+Para quem convive com uma criança autista que não fala, ou fala pouco.
+
+## Antes de começar
+
+Não falar não é o mesmo que não entender. Fale com a criança normalmente, e trate cada toque numa figura como fala de verdade.
+
+A página é uma forma de **comunicação alternativa**: figuras, letras e voz do aparelho no lugar da fala, ou junto com ela. Gestos, sons, olhar e puxar pela mão também são comunicação e continuam valendo.
+
+## Preparar a página
+
+1. Abra no Chrome ou no Safari, no aparelho que vai ficar com a criança.
+2. Segure **Ajustes** por 1 segundo e toque em **Testar a voz**.
+3. Toque em **Começar com poucas**. Ficam as 6 primeiras figuras de cada pasta, e as 12 de Falas.
+4. Em **Editar figuras**, use o **+** para criar figuras com foto do que ela mais gosta: o copo, o brinquedo, as pessoas da casa.
+
+Se ela já usa símbolos na escola ou na terapia, ponha as mesmas imagens aqui.
+
+## Primeira semana
+
+| Dias | O que fazer |
+|---|---|
+| 1 e 2 | Só você usa. Toque e fale durante a rotina, sem pedir nada a ela. |
+| 3 e 4 | Ofereça a página na hora de algo que ela quer muito, como o lanche. Toque primeiro e espere. |
+| 5 a 7 | Inclua "acabou", "não" e "mais". Atenda na hora cada vez que ela usar. |
+
+Os dias são uma sugestão. Siga o ritmo da criança.
+
+## Seis técnicas
+
+1. **Use você também.** Diga "quero suco" e toque em Suco enquanto serve. Ela aprende vendo alguém usar.
+2. **Espere.** Pergunte e conte até dez em silêncio.
+3. **Responda sempre.** Se não puder dar o que ela pediu, mostre que entendeu: "Você quer sorvete. Agora não. Depois do almoço."
+4. **Não obrigue.** Não segure a mão dela para tocar, e não negue comida, água ou banheiro para fazê-la usar a página.
+5. **Vá além de pedir.** Mostre também recusar, comentar, brincar e dizer o que sente.
+6. **Deixe sempre por perto.** A página é a voz dela. Não tire como castigo.
+
+## Situações comuns
+
+- **Toca em tudo, sem parar.** Ela está explorando. Deixe, e responda a um ou outro toque.
+- **Toca sempre na mesma figura.** Responda, e mostre uma figura vizinha.
+- **Ignora a página.** Volte para o que ela mais gosta e use só você por uns dias.
+- **O som incomoda.** Baixe o volume, ou troque a voz e a velocidade em Ajustes.
+- **Está em crise.** Não peça para usar a página. Reduza barulho e luz, fale pouco e fique perto. As figuras "Quero silêncio" e "Preciso de uma pausa" devem ser ensinadas em momentos calmos.
+- **Tocou em Dor.** Confira o corpo e o comportamento. Ela pode estar aprendendo a figura, ou pode ser dor mesmo. Na dúvida, procure atendimento.
+
+## A frase "Alguém me machucou"
+
+Está na pasta Frases porque toda criança precisa ter como contar isso. Explique com calma o que significa.
+
+Se ela tocar nessa figura, fique calmo, agradeça por ela contar e não a pressione com muitas perguntas. Um toque pode ser engano, mas leve a sério: observe sinais no corpo e mudanças de comportamento. No Brasil, o **Disque 100** recebe denúncias de violência contra crianças, e o **190** atende emergências.
+
+## Quem pode ajudar
+
+O **fonoaudiólogo** com experiência em comunicação alternativa é quem melhor ajusta palavras, quantidade e tamanho das figuras. O terapeuta ocupacional ajuda com o toque e a postura. Mostre a página também na escola, para todos usarem do mesmo jeito.
+
+## Tenha um plano sem tela
+
+Bateria acaba. Imprima ou desenhe num cartão pelo menos: sim, não, quero, acabou, banheiro, dor e ajuda.

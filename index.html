@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Fala comigo</title>
+<meta name="claude:search" content="Chat falante em português com teclado de figuras. A criança toca numa figura ou escreve com letras, a mensagem aparece num balão e é lida em voz alta; um adulto pergunta no mesmo chat. Fundo amarelo claro, balões azuis e desenhos coloridos em relevo. Também chamada de prancha de comunicação alternativa, CAA ou AAC.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+<style>
+/* Conversa em cima, teclado de figuras embaixo. Cada pasta tem uma cor. */
+:root{color-scheme:light dark;--bg:light-dark(#ffeebf,#1c1f33);--sol:light-dark(#ffe39b,#262a45);--pn:light-dark(#fff,#272b42);--ink:light-dark(#2b2a3d,#f3f2fb);--fraco:light-dark(#686579,#b9b8d0);--linha:light-dark(#ebe7f2,#3b4060);--azul:#2563eb;--k:#2563eb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;border-radius:16px;min-height:44px;cursor:pointer;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr) minmax(0,1.45fr)/minmax(0,1fr)}
+@media(orientation:landscape) and (min-width:640px){#app{grid-template:auto minmax(0,1fr)/minmax(0,2fr) minmax(0,3fr)}#tec{grid-row:1/3;grid-column:2;border-radius:28px 0 0 28px!important}}
+</style></head><body><div id="app">
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:8px 14px}
+header img{width:40px;height:40px}
+h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
+#adulto,#limpar{position:relative;overflow:hidden;background:var(--pn);padding:0 14px;font-weight:800}
+@media(max-width:380px){h1{font-size:18px}#adulto,#limpar{padding:0 10px}}
+#adulto i{position:absolute;inset:0;background:var(--azul);opacity:.3;transform:scaleX(0);transform-origin:left}
+#adulto.seg i{transform:none;transition:transform 1s linear}
+#chat{overflow-y:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 88% 108%,var(--sol) 0 38%,transparent 38.3%)}
+#chat>:first-child{margin-top:auto}
+.b{flex:none;max-width:84%;align-self:flex-start;background:var(--pn);border-radius:22px 22px 22px 6px;padding:8px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;text-align:left;font-size:19px;line-height:1.2;font-weight:800;box-shadow:0 2px 0 #0000000f}
+.b.ele{align-self:flex-end;background:var(--azul);color:#fff;border-radius:22px 22px 6px 22px}
+.b img{width:46px;height:46px;object-fit:contain;border-radius:10px}
+.b:last-child{font-size:25px;animation:sobe .25s ease-out}.b:last-child img{width:76px;height:76px}
+@keyframes sobe{from{transform:translateY(16px) scale(.92);opacity:0}}
+#vazio{margin:auto;text-align:center;color:var(--fraco);max-width:20em}#vazio img{width:84px}
+</style>
+<div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
+<div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
+
+<style>
+#tec{background:var(--pn);border-radius:28px 28px 0 0;display:flex;flex-direction:column;min-height:0;box-shadow:0 -4px 24px #0000001a}
+#modos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 12px 6px;background:light-dark(#f1eef7,#1c1f33);border-radius:18px;padding:4px}
+#modos button{border-radius:14px;color:var(--fraco);font-weight:800}
+#modos [aria-pressed=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 4px #0003}
+#aviso{margin:0 12px 6px;padding:4px 6px 4px 14px;background:#ffd84d;color:#2b2a3d;border-radius:16px;display:flex;align-items:center;gap:10px;min-height:44px}#aviso span{flex:1;line-height:1.2}#aviso button{background:#2b2a3d;color:#fff;padding:0 14px}
+#linha{display:flex;gap:6px;margin:0 12px 6px}
+#linha>div{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;display:flex;align-items:center;gap:6px;padding:2px 12px;overflow-x:auto;font-size:26px;font-weight:800;white-space:nowrap}
+#linha img{width:44px;height:44px;object-fit:contain;flex:none}#linha em{font:inherit;font-size:16px;color:var(--fraco)}
+#linha button{width:56px;min-height:56px;display:grid;place-items:center;background:light-dark(#f1eef7,#3b4060)}
+#linha #manda{background:var(--azul)}
+#pastas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:0 8px 6px;border-bottom:2px solid var(--linha)}
+#pastas button{border-radius:14px;padding:3px 0 4px;font-size:13px;line-height:1.1;font-weight:800;color:var(--fraco);display:grid;justify-items:center;gap:1px}
+#pastas img{width:26px;height:26px}
+#pastas [aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--k) 26%,transparent)}
+@media(min-width:1000px){#pastas img{width:34px;height:34px}}
+#grade{flex:1;overflow-y:auto;padding:10px 12px 16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(var(--w,92px),1fr));grid-auto-rows:max-content;align-content:start}
+.c{background:color-mix(in srgb,var(--k) 13%,var(--pn));border-radius:20px;padding:10px 4px 8px;display:grid;justify-items:center;gap:5px;font-size:14px;line-height:1.1;font-weight:800;overflow-wrap:anywhere;position:relative;transition:transform .12s}
+.c{padding-inline:1px}
+.c img{width:calc(var(--w,92px)*.66);height:calc(var(--w,92px)*.66);object-fit:contain;border-radius:14px;pointer-events:none}
+.c:active,.c.on{transform:scale(.93);background:color-mix(in srgb,var(--k) 32%,var(--pn))}
+.c.off{visibility:hidden}
+.edita .c{outline:2px dashed var(--k);outline-offset:-2px}.edita .c.off{visibility:visible;opacity:.4}
+.c.nova{align-content:center;background:none}.c.nova b{font-size:44px;line-height:1;color:var(--k)}
+#letras{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 12px 12px;min-height:0;overflow-y:auto}
+#dica{display:flex;gap:6px;overflow-x:auto;flex:none;min-height:48px}
+#dica button{flex:none;background:light-dark(#e8efff,#3b4060);display:flex;align-items:center;gap:6px;padding:2px 14px 2px 8px;font-weight:800}#dica img{width:40px;height:40px;object-fit:contain}
+#dica p{margin:auto;color:var(--fraco);font-size:15px}
+#teclas{flex:1;display:grid;gap:5px;max-height:460px;min-height:190px}
+#teclas button{background:light-dark(#f1eef7,#3b4060);font-size:clamp(21px,6vw,32px);font-weight:800;line-height:1;padding:0;min-height:36px;border-radius:12px}
+#teclas .v{background:light-dark(#ffe08a,#7a5c10)}#teclas .on{background:var(--azul);color:#fff}
+#extra{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#extra button{border:2px solid var(--linha)}
+#eu{flex:1;overflow-y:auto;padding:0 12px 14px}
+#eu form{display:flex;gap:6px;position:sticky;top:0;background:var(--pn);padding-bottom:10px}
+#msg{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:0 14px;-webkit-user-select:text;user-select:text}
+#eu form button{background:var(--azul);color:#fff;font-weight:800;padding:0 18px}
+#rapidas{display:flex;flex-wrap:wrap;gap:8px}#rapidas button{background:light-dark(#e8efff,#3b4060);padding:6px 16px;font-weight:800}
+</style>
+<section id="tec">
+<div id="modos"><button data-modo="figuras">Figuras</button><button data-modo="letras">Letras</button><button data-modo="eu">Adulto</button></div>
+<div id="aviso" role="status" hidden><span></span><button></button></div>
+<div id="linha"><div id="frase"></div>
+<button id="apaga" aria-label="Apagar"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h15v16H10L3 14zM14 11l6 6M20 11l-6 6"/></svg></button>
+<button id="manda" aria-label="Falar e enviar"><svg width="28" height="28" viewBox="0 0 28 28" fill="#fff"><path d="M3 4l22 10L3 24l3-8.500 10-1.500-10-1.500z"/></svg></button></div>
+<div id="figuras" style="display:contents"><nav id="pastas" aria-label="Pastas"></nav><div id="grade"></div></div>
+<div id="letras"><div id="dica"></div><div id="teclas"></div><div id="extra"><button id="ordem"></button><button id="acento"></button><button id="espaco">Espaço</button></div></div>
+<div id="eu"><form id="envia"><input id="msg" autocomplete="off" aria-label="Escreva para ele" placeholder="Escreva para ele"><button>Dizer</button></form><div id="rapidas"></div></div>
+</section></div>
+
+<style>
+dialog{border:0;border-radius:26px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--pn);color:var(--ink);-webkit-user-select:text;user-select:text}
+dialog::backdrop{background:#12132299}
+dialog>div{padding:4px 20px 22px}
+dialog .top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--pn);padding:14px 20px 8px;z-index:1}
+dialog h2{font-size:24px;line-height:1.1;margin:0}dialog h3{font-size:18px;margin:22px 0 4px}
+dialog button{background:light-dark(#e8efff,#3b4060);padding:0 18px;font-weight:800}
+dialog .p{background:var(--azul);color:#fff}dialog .x{background:light-dark(#ffe3e0,#5a2a33)}
+dialog label{display:grid;gap:4px;margin:12px 0}
+dialog label.l{display:flex;align-items:center;gap:12px;min-height:44px;margin:2px 0}dialog .l input{width:24px;height:24px;accent-color:var(--azul);flex:none}
+dialog input:not([type=checkbox],[type=range]),dialog select{width:100%;min-height:48px;border:2px solid var(--linha);border-radius:14px;padding:8px 12px;background:var(--pn)}
+dialog input[type=range]{accent-color:var(--azul);height:32px}
+dialog ::file-selector-button{border:0;border-radius:10px;background:var(--azul);color:#fff;font:inherit;padding:4px 12px;margin-right:10px}
+.f{display:flex;flex-wrap:wrap;gap:8px}
+#fimg{display:block;width:120px;height:120px;object-fit:contain;border-radius:20px;margin:0 auto}
+dialog li{margin:8px 0}dialog ul{padding-left:20px}dialog a{color:light-dark(#1d4fc4,#9dbbff)}dialog p{margin:8px 0}dialog small{font-size:14px}
+</style>
+<dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft"></h2><button data-fecha>Fechar</button></div><div>
+<img id="fimg" alt="">
+<label>Nome<input id="nome" maxlength="40" autocomplete="off"></label>
+<label>Trocar por uma foto sua<input id="foto" type="file" accept="image/*"></label>
+<label>Som gravado por você (opcional)<input id="som" type="file" accept="audio/*"></label>
+<label class="l"><input id="vis" type="checkbox">Mostrar esta figura para ele</label>
+<p id="diz" role="status"></p>
+<div class="f"><button id="guarda" class="p">Salvar</button><button id="tira" class="x"></button></div>
+</div></dialog>
+<dialog id="painel" aria-labelledby="pt"><div class="top"><h2 id="pt">Ajustes</h2><button data-fecha>Fechar</button></div><div>
+<h3>Figuras</h3>
+<div class="f"><button id="editar" class="p">Editar figuras</button><button id="poucas">Começar com poucas</button><button id="todas">Mostrar todas</button></div>
+<label>Tamanho<select id="tam"><option value="78">Pequeno</option><option value="96">Médio</option><option value="140">Grande</option></select></label>
+<label class="l"><input id="montar" type="checkbox">Juntar várias figuras antes de falar</label>
+<h3>Voz</h3>
+<label>Voz<select id="voz"></select></label>
+<p id="semvoz" hidden>Aqui não há leitura em português do Brasil, então a página usa a voz gravada. Abra a página no Chrome ou no Safari para usar a leitura do navegador.</p>
+<label>Velocidade<input id="vel" type="range" min="0.5" max="1.2" step="0.1"></label>
+<label class="l"><input id="tom" type="checkbox">Mudar o tom conforme a emoção</label>
+<label class="l"><input id="letra" type="checkbox">Ao escrever, falar também o nome de cada letra</label>
+<button id="testa">Testar a voz</button>
+<h3>Como usar com ele</h3>
+<ul>
+<li><b>Use você também.</b> Fale e toque nas figuras durante o dia. É a técnica com melhor apoio. <small><a href="https://pubs.asha.org/doi/abs/10.1044/2018_JSLHR-L-17-0132">Meta-análise, 2018</a></small></li>
+<li><b>Atenda na hora.</b> Responda ao toque como se ele tivesse falado.</li>
+<li><b>Espere.</b> Depois de perguntar, conte até dez em silêncio. Não puxe a mão dele.</li>
+<li><b>Comece com poucas figuras.</b> As escondidas deixam o lugar vazio, para as outras não mudarem de posição. <small><a href="https://pubs.asha.org/doi/full/10.1044/2018_AJSLP-17-0129">Posição fixa, 2018 (crianças sem deficiência)</a></small></li>
+<li><b>Isso não atrapalha a fala.</b> <small><a href="https://pubs.asha.org/doi/full/10.1044/1058-0360(2008/021)">Schlosser e Wendt, 2008</a></small></li>
+</ul>
+<h3>Conversa</h3>
+<p>A conversa e as fotos ficam só neste aparelho.</p>
+<button id="limpa" class="x">Apagar a conversa</button>
+<p><small>Desenhos: Fluent Emoji, da Microsoft, licença MIT. Voz de reserva: Kokoro-82M, Apache 2.0.</small></p>
+</div></dialog>
+
+<script src="simbolos.js"></script><script src="voz.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// ---------- estado (fica só neste navegador; mesma chave das versões anteriores)
+const KEY='falacomigo.v1';
+let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!S.leitura){S.leitura=1;if(!S.voz||S.voz==='gravada'||S.voz==='dora')S.voz='auto'}
+if(!S.chat){S.chat=1;S.pasta='Falas';S.modo='figuras';S.frase=[]}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{return false}};
+
+const uri={};
+const daPasta=p=>[...PASTAS[p].map(w=>({...w,...S.troca[w.id]})),...S.fotos.filter(f=>f.p===p)];
+const todas=()=>Object.keys(PASTAS).flatMap(daPasta);
+const acha=id=>todas().find(w=>w.id===id);
+const desenho=k=>uri[k]??='data:image/svg+xml,'+encodeURIComponent(DESENHOS[k]);
+const figura=w=>w.foto||desenho(w.id);
+const img=w=>`<img alt="" src="${esc(figura(w))}">`;
+
+// ---------- voz: a leitura do navegador em português do Brasil; a gravada só entra se ela não existir
+const syn=window.speechSynthesis;
+const NOMES={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfe',G:'gê',H:'agá',I:'i',J:'jota',K:'cá',L:'éle',M:'eme',N:'ene',O:'ó',P:'pê',Q:'quê',R:'érre',S:'ésse',T:'tê',U:'u',V:'vê',W:'dáblio',X:'xis',Y:'ípsilon',Z:'zê','Ç':'cê cedilha'};
+const GRAV={dora:'Gravada na página (reserva)'},TAB=VOZES.dora.t;
+let vozes=[],muda=false,ctx,tocando=[],vez=0;const bufs={};
+const natural=v=>/natural|online/i.test(v.name)?3:/google/i.test(v.name)?2:/enhanced|premium|luciana|francisca/i.test(v.name)?1:0;
+const lerVozes=()=>{try{vozes=syn?syn.getVoices().filter(v=>/^pt[-_]br/i.test(v.lang)).sort((a,b)=>natural(b)-natural(a)):[]}catch{vozes=[]}
+  $('voz').innerHTML=(syn?'<option value="auto">Leitura do navegador (Brasil)</option>':'')+vozes.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}</option>`).join('')+Object.entries(GRAV).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  $('voz').value=S.voz==='dora'||vozes.some(v=>v.voiceURI===S.voz)?S.voz:syn?'auto':'dora';
+  $('semvoz').hidden=!!vozAparelho()};
+const chave=p=>typeof p==='string'?(p[0]==='#'?p:p.toLowerCase()):'';
+const soletra=t=>[...t.toUpperCase()].map(c=>c==='Ç'?'#Ç':'#'+norm(c).toUpperCase()).filter(k=>TAB[k]);
+const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+// carrega por <script>, e não por fetch, para funcionar também abrindo o arquivo direto, sem servidor
+const carrega=v=>bufs[v]??=(VOZES[v].m?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='voz-audio.js';e.onload=ok;e.onerror=no;document.body.append(e)})).then(()=>ctx.decodeAudioData(bytes(VOZES[v].m))).catch(e=>{delete bufs[v];throw e});
+const abreAudio=()=>{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx};
+async function gravada(partes,n){
+  abreAudio();const v=GRAV[S.voz]?S.voz:'dora',b=partes.every(p=>p.som)?null:await carrega(v),fila=[];
+  const tudo=partes.map(chave).join(' ');
+  for(const p of VOZES[v].t[tudo]?[tudo]:partes){
+    if(p.som){const a=await ctx.decodeAudioData(bytes(p.som.split(',')[1]));fila.push([a,0,a.duration]);continue}
+    for(const k of TAB[chave(p)]?[chave(p)]:soletra(p))fila.push([b,...VOZES[v].t[k]]);
+  }
+  if(n!==vez)return;
+  let t=ctx.currentTime+.03;
+  for(const [a,ini,dur] of fila){const f=ctx.createBufferSource();f.buffer=a;f.connect(ctx.destination);f.start(t,ini,dur);tocando.push(f);t+=dur+.05}
+}
+function cala(){vez++;tocando.forEach(s=>{try{s.stop()}catch{}});tocando=[];try{syn?.cancel()}catch{}}
+const temGravado=partes=>TAB[partes.map(chave).join(' ')]||partes.every(p=>p.som||TAB[chave(p)]);
+// lista vazia ainda pode falar (Android); lista cheia sem voz do Brasil, não
+function vozAparelho(){try{return !!syn&&!muda&&(vozes.length>0||!syn.getVoices().length)}catch{return false}}
+let falhas=0,jaFalou=false;
+// tom da emoção: [altura, velocidade]
+const TONS=[[/\b(feliz|gostei|muito bem|te amo)\b/,1.35,1.1],[/\btriste\b/,.75,.75],[/\b(bravo|parar?|nao quero)\b/,.8,1.15],[/\bmedo\b/,1.3,.85],[/\bpreocupado\b/,.95,.85],[/\bsurpreso\b/,1.5,1.15],[/\b(doi|doendo|dor|vomitar)\b/,.9,.85],[/\bsono\b/,.8,.7],[/\bajuda\b/,1.2,1.05]];
+const tomDe=t=>/\?\s*$/.test(t)?[1,1]:(TONS.find(x=>x[0].test(norm(t)))||[0,1,1]).slice(1);
+function diz(partes){ // partes: palavras, '#A' para o nome da letra, ou {som} gravado pelo adulto
+  const ocupada=!!syn&&(syn.speaking||syn.pending);
+  cala();const n=vez;if(!partes.length)return;
+  const texto=partes.filter(p=>!p.som),sons=partes.filter(p=>p.som);
+  if(S.voz==='dora'||!vozAparelho()||!texto.length)return gravada(partes,n).catch(()=>{});
+  const u=new SpeechSynthesisUtterance(texto.map(p=>p[0]==='#'?NOMES[p.slice(1)]||p.slice(1):p.length>1&&p===p.toUpperCase()?p.toLowerCase():p).join(' '));
+  const [alt,vel]=S.tom===false?[1,1]:tomDe(u.text);u.lang='pt-BR';u.pitch=alt;u.rate=Math.max(.5,S.vel*vel);const v=vozes.find(v=>v.voiceURI===S.voz)||vozes[0];if(v)u.voice=v;
+  let ok=false;
+  const falha=()=>{if(ok)return;ok=true;if(n!==vez){if(!jaFalou&&++falhas>1){muda=true;lerVozes()}return}if(++falhas>1){muda=true;lerVozes()}cala();gravada(partes,vez).catch(()=>{})};
+  u.onstart=()=>{ok=jaFalou=true;falhas=0};
+  u.onend=()=>{if(sons.length&&n===vez)gravada(sons,n).catch(()=>{})};
+  u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))falha()};
+  window.falando=u; // guarda a referência: sem isso o Chrome pode perder o fim da fala
+  const fala=()=>{if(n===vez){syn.speak(u);setTimeout(falha,jaFalou?3500:2000)}};
+  if(ocupada)setTimeout(fala,80);else fala();
+}
+
+
+// ---------- conversa
+function chat(){
+  $('limpar').hidden=!S.conversa.length;
+  $('chat').innerHTML=S.conversa.map((m,i)=>`<button class="b ${m.de==='eu'?'eu':'ele'}" data-i="${i}">${(m.f||[]).map(id=>id&&acha(id)).filter(Boolean).slice(0,6).map(img).join('')}<span>${esc(m.t)}</span></button>`).join('')||`<div id="vazio"><img alt="" src="${esc(desenho('oi'))}"><br>Toque numa figura para falar</div>`;
+  $('chat').scrollTop=1e6;
+}
+const poe=(de,t,f,p)=>{S.conversa.push({de,t,f,p,h:Date.now()});S.conversa=S.conversa.slice(-100);salva();chat()};
+$('chat').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const m=S.conversa[b.dataset.i],w=m.f?.length===1&&acha(m.f[0]);diz(w?.som&&m.p?.length>1?[m.p[0],{som:w.som}]:(m.p||[m.t]).map(p=>typeof p==='string'?p:m.t))};
+
+// ---------- teclado de figuras
+const COR={Falas:'#2563eb',Comer:'#f97316',Brincar:'#ec4899',Fazer:'#0891b2',Sentir:'#eab308',Dor:'#ef4444',Lugares:'#16a34a',Pessoas:'#8b5cf6',Frases:'#0d9488',Bichos:'#a16207',Coisas:'#64748b',Emojis:'#d946ef'};
+const CAPA={Falas:'_estrela',Comer:'maca',Brincar:'brincar',Fazer:'banho',Sentir:'feliz',Dor:'dor',Lugares:'carro',Pessoas:'familia',Frases:'teamo',Bichos:'leao',Coisas:'mochila',Emojis:'erisada'};
+const NOMEP={Lugares:'Passear'};
+let edita=false;
+function figuras(){
+  document.body.classList.toggle('edita',edita);
+  $('pastas').innerHTML=Object.keys(PASTAS).map(p=>`<button data-p="${p}" aria-pressed="${p===S.pasta}" style="--k:${COR[p]}"><img alt="" src="${esc(desenho(CAPA[p]))}">${NOMEP[p]||p}</button>`).join('');
+  $('grade').style.setProperty('--k',COR[S.pasta]);$('grade').style.setProperty('--w',S.tam+'px');
+  $('grade').innerHTML=daPasta(S.pasta).map(w=>`<button class="c${S.off.includes(w.id)?' off':''}" data-id="${esc(w.id)}">${img(w)}${esc(w.t)}</button>`).join('')+(edita?'<button class="c nova" data-nova="1"><b>+</b>Nova figura</button>':'');
+}
+const abrePasta=p=>{S.pasta=p;figuras();$('grade').scrollTop=0;$('pastas').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});salva()};
+$('pastas').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abrePasta(b.dataset.p)};
+const COMECO={Falas:'',Frases:'',Bichos:'',Emojis:'',Sentir:'Estou ',Dor:'Está doendo '};
+function fraseDe(w,p){const o=PASTAS[p].some(x=>x.id===w.id&&x.t===w.t),f=FRASES[{Dor:'dor',Sentir:'sentir'}[p]||'quero'][w.id];
+  return COMECO[p]===''||w.id==='dar'?w.t:o&&f?f:(COMECO[p]??'Eu quero ')+w.t[0].toLowerCase()+w.t.slice(1)}
+const pisca=b=>{b.classList.add('on');setTimeout(()=>b.classList.remove('on'),250)};
+$('grade').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nova)return abreFicha();
+  const w=acha(b.dataset.id);if(edita)return abreFicha(w);
+  pisca(b);
+  if(S.montar){S.frase.push({id:w.id});frase();return diz([w.som?{som:w.som}:w.t])}
+  const t=fraseDe(w,S.pasta),ini=(COMECO[S.pasta]??'Eu quero ').trim();
+  const p=w.som?[...(ini?[ini]:[]),{som:w.som}]:[COMECO[S.pasta]===''&&w.f||t];
+  aviso('');diz(p);poe('ele',t,[w.id],p.map(x=>x.som?w.t:x));
+};
+
+// ---------- linha de escrita
+const pt=i=>i.x??acha(i.id)?.t??'';
+function frase(){
+  S.frase=S.frase.filter(i=>i.x!=null||acha(i.id));
+  $('frase').innerHTML=S.frase.map(i=>i.x!=null?`<span>${esc(i.x)}</span>`:img(acha(i.id))).join('')||`<em>${S.modo==='letras'?'Escreva aqui':'Toque nas figuras'}</em>`;
+  $('frase').scrollLeft=1e5;dicas();salva();
+}
+$('frase').onclick=()=>{if(S.frase.length)diz([S.frase.map(pt).join(' ')])};
+$('manda').onclick=()=>{clearTimeout(lendo);if(!S.frase.length)return;
+  const um=S.frase.length===1&&S.frase[0].x&&todas().find(w=>norm(w.t)===norm(S.frase[0].x));
+  const t=S.frase.map((i,n)=>n&&i.id?pt(i).toLowerCase():pt(i)).join(' ');
+  diz([t]);poe('ele',t,um?[um.id]:S.frase.map(i=>i.id).filter(Boolean),[t]);S.frase=[];frase()};
+$('apaga').onclick=()=>{clearTimeout(lendo);const l=S.frase.at(-1);if(l?.x?.length>1){l.x=l.x.slice(0,-1);l.fim=0}else S.frase.pop();frase()};
+
+// ---------- letras
+let acentos=false,lendo;
+function teclas(){
+  const L=acentos?'ÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789':S.ordem==='abc'?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'QWERTYUIOPASDFGHJKLÇZXCVBNM';
+  $('teclas').style.gridTemplateColumns=`repeat(${S.ordem==='abc'||acentos?7:10},minmax(0,1fr))`;
+  $('teclas').innerHTML=[...L].map(c=>`<button data-l="${c}"${/[AEIOU]/.test(norm(c).toUpperCase())?' class="v"':''}>${c}</button>`).join('');
+  $('ordem').textContent=S.ordem==='abc'?'QWERTY':'ABC';$('acento').textContent=acentos?'Letras':'Ã É 1 2';
+}
+$('teclas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const c=b.dataset.l,l=S.frase.at(-1);
+  if(l?.x!=null&&!l.fim)l.x+=c;else S.frase.push({x:c});
+  pisca(b);frase();
+  // depois de uma pausa curta, lê a palavra inteira que está escrita
+  const p=S.frase.at(-1).x,k='#'+(c==='Ç'?c:norm(c).toUpperCase());clearTimeout(lendo);
+  if(S.letra||p.length===1)diz([k]);
+  if(p.length>1)lendo=setTimeout(()=>{if(S.modo==='letras'&&S.frase.at(-1)?.x===p)diz([p])},S.letra?1200:600)};
+$('ordem').onclick=()=>{S.ordem=S.ordem==='abc'?'qwerty':'abc';acentos=false;teclas();salva()};
+$('acento').onclick=()=>{acentos=!acentos;teclas()};
+$('espaco').onclick=()=>{clearTimeout(lendo);const l=S.frase.at(-1);if(l?.x&&!l.fim){l.fim=1;diz([l.x]);frase()}};
+function dicas(){
+  const l=S.frase.at(-1),q=l?.x&&!l.fim?norm(l.x):'';
+  $('dica').innerHTML=(q?todas().filter(w=>norm(w.t).startsWith(q)).slice(0,8):[]).map(w=>`<button data-id="${esc(w.id)}">${img(w)}${esc(w.t)}</button>`).join('')||`<p>${q?'Continue escrevendo':'As figuras aparecem quando você escreve'}</p>`;
+}
+$('dica').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;clearTimeout(lendo);const w=acha(b.dataset.id);S.frase.pop();S.frase.push({x:w.t.toUpperCase(),fim:1});frase();diz([w.som?{som:w.som}:w.t])};
+
+// ---------- o adulto fala no mesmo chat, com figuras das palavras
+const IR={'Você quer comer?':'Comer','Hora de comer.':'Comer','Você quer brincar?':'Brincar','Como você está?':'Sentir','Onde dói?':'Dor','Aonde você quer ir?':'Lugares','Vamos sair?':'Lugares','Quer brincar comigo?':'Brincar','Está com fome?':'Comer','Está com sede?':'Comer','Você está triste?':'Sentir','Quem é?':'Pessoas'};
+const DIC={quer:'quero',quero:'quero',doi:'dor',doendo:'dor',ajudar:'ajuda',espera:'esperar',come:'comer',bebe:'beber',brinca:'brincar',dorme:'dormir',amo:'gostei',mostra:'olhar',tomar:'',com:'',do:'',de:'',me:'',os:'',as:'',a:''};
+const figurasDe=t=>[...new Set(norm(t).split(/[^a-z]+/).filter(p=>p.length>1).map(p=>p in DIC?DIC[p]:todas().find(w=>{const k=norm(w.t).split(' ');return k.at(-1)===p||k.length===1&&k[0]===p})?.id).filter(id=>id&&acha(id)))];
+function adulto(t){
+  let p=[t],falta=false;
+  if(!temGravado(p)&&!vozAparelho()){p=t.split(/\s+/).map(x=>x.replace(/[.,!?]/g,'')).filter(x=>TAB[x.toLowerCase()]);falta=true}
+  diz(p);poe('eu',t,figurasDe(t),p.length?p:[t]);
+  if(/\?\s*$/.test(t)){modo('figuras');abrePasta(IR[t]||'Falas')}
+  if(falta)aviso('Aqui não há leitura em português do Brasil. Abra a página no Chrome para ouvir texto livre.','Entendi',()=>aviso(''));
+}
+$('rapidas').innerHTML=PERGUNTAS.map(q=>`<button>${esc(q)}</button>`).join('');
+$('rapidas').onclick=e=>{const b=e.target.closest('button');if(b)adulto(b.textContent)};
+const rasc=v=>{try{v?localStorage.setItem(KEY+'.msg',v):localStorage.removeItem(KEY+'.msg')}catch{}};
+$('envia').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';rasc('');$('msg').blur();adulto(t)}};
+$('msg').oninput=()=>rasc($('msg').value);
+try{$('msg').value=localStorage.getItem(KEY+'.msg')||''}catch{}
+
+// ---------- telas e avisos
+let some;
+function aviso(t,b,f,ms){clearTimeout(some);const a=$('aviso');a.hidden=!t;if(!t)return;a.firstChild.textContent=t;a.lastChild.hidden=!b;a.lastChild.textContent=b||'';a.lastChild.onclick=f;if(ms)some=setTimeout(()=>a.hidden=true,ms)}
+function modo(m){S.modo=m;$('figuras').style.display=m==='figuras'?'contents':'none';$('letras').hidden=m!=='letras';$('eu').hidden=m!=='eu';$('linha').hidden=!(m==='letras'||m==='figuras'&&S.montar&&!edita);
+  document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m));frase()}
+const fimEdita=()=>{edita=false;aviso('');figuras();modo(S.modo)};
+$('modos').onclick=e=>{const m=e.target.closest('[data-modo]')?.dataset.modo;if(m){if(edita)fimEdita();if(m!==S.modo)S.frase=[];aviso('');modo(m)}};
+
+// ---------- ajustes: abre segurando 1 segundo
+const A=$('adulto');let seg,abriu;
+const abre=()=>{lerVozes();$('painel').showModal();$('painel').scrollTop=0};
+A.onpointerdown=()=>{abriu=false;A.classList.add('seg');seg=setTimeout(()=>{abriu=true;A.classList.remove('seg');abre()},1000)};
+A.onpointerup=A.onpointerleave=A.onpointercancel=()=>{clearTimeout(seg);A.classList.remove('seg')};
+A.oncontextmenu=e=>e.preventDefault();
+A.onclick=e=>{if(e.detail===0&&!$('painel').open)abre();else if(!abriu)aviso('Segure o botão Ajustes por um segundo.','',null,2500)};
+document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('vel').value=S.vel;$('tam').value=S.tam;$('letra').checked=S.letra;$('tom').checked=S.tom!==false;$('montar').checked=S.montar;
+$('voz').onchange=e=>{S.voz=e.target.value;muda=false;falhas=0;salva();diz(['Eu quero banana'])};
+$('vel').onchange=e=>{S.vel=+e.target.value;salva()};
+$('letra').onchange=e=>{S.letra=e.target.checked;salva()};$('tom').onchange=e=>{S.tom=e.target.checked;salva()};
+$('montar').onchange=e=>{S.montar=e.target.checked;S.frase=[];modo('figuras')};
+$('tam').onchange=e=>{S.tam=+e.target.value;figuras();salva()};
+$('testa').onclick=()=>diz(['Eu quero banana']);
+$('todas').onclick=()=>{S.off=[];figuras();salva();$('painel').close()};
+$('poucas').onclick=()=>{S.off=Object.entries(PASTAS).filter(([p])=>p!=='Falas').flatMap(([,l])=>l.slice(6).map(w=>w.id));salva();$('painel').close();modo('figuras');figuras()};
+$('editar').onclick=()=>{edita=true;$('painel').close();modo('figuras');figuras();aviso('Toque numa figura para mudar.','Pronto',fimEdita)};
+function limparChat(){
+  if(!S.conversa.length&&!S.frase.length)return;
+  const c=S.conversa,f=S.frase;clearTimeout(lendo);cala();S.conversa=[];S.frase=[];salva();chat();frase();
+  aviso('Conversa limpa.','Desfazer',()=>{S.conversa=[...c,...S.conversa].slice(-100);if(!S.frase.length)S.frase=f;salva();chat();frase();aviso('')},6000);
+}
+$('limpar').onclick=limparChat;
+$('limpa').onclick=()=>{limparChat();$('painel').close()};
+
+// ---------- ficha de uma figura: trocar nome, foto e som, esconder, criar
+let fid=null;
+function abreFicha(w){
+  fid=w?.id||null;const minha=S.fotos.some(f=>f.id===fid);
+  $('ft').textContent=w?'Mudar figura':'Nova figura em '+(NOMEP[S.pasta]||S.pasta);
+  $('fimg').hidden=!w;if(w)$('fimg').src=figura(w);
+  $('nome').value=w?.t||'';$('foto').value=$('som').value='';$('diz').textContent='';
+  $('vis').checked=!S.off.includes(fid);$('vis').parentNode.hidden=!w;
+  $('tira').textContent=minha?'Excluir figura':'Voltar ao original';$('tira').hidden=!w||!minha&&!S.troca[fid];
+  $('ficha').showModal();
+}
+async function lerFoto(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
+  const l=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=260;
+  c.getContext('2d').drawImage(im,(im.naturalWidth-l)/2,(im.naturalHeight-l)/2,l,l,0,0,260,260);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.8)}
+$('foto').onchange=async e=>{const f=e.target.files[0];if(f)try{$('fimg').src=await lerFoto(f);$('fimg').hidden=false}catch{}};
+$('guarda').onclick=async()=>{
+  const t=$('nome').value.trim(),f=$('foto').files[0],a=$('som').files[0],n={};
+  const erro=m=>$('diz').textContent=m;
+  if(!t||!fid&&!f)return erro('Escreva o nome e escolha a foto.');
+  if(f)try{n.foto=await lerFoto(f)}catch{return erro('Não consegui abrir essa foto. Tente outra, em JPG ou PNG.')}
+  if(a){if(a.size>600000)return erro('Som muito grande. Grave até uns 10 segundos.');
+    try{await abreAudio().decodeAudioData(await a.arrayBuffer());n.som=await new Promise(ok=>{const l=new FileReader;l.onload=()=>ok(l.result);l.readAsDataURL(a)})}catch{return erro('Não consegui abrir esse som. Tente MP3 ou M4A.')}}
+  const antes=JSON.stringify(S),meu=S.fotos.find(x=>x.id===fid);
+  if(!fid)S.fotos.push({id:'f'+Date.now(),p:S.pasta,t,...n});
+  else{
+    if(meu)Object.assign(meu,{t,...n});
+    else{const o=Object.values(PASTAS).flat().find(w=>w.id===fid);if(t!==acha(fid).t){n.t=t;n.f=t}if(Object.keys(n).length)S.troca[fid]={...S.troca[fid],...n};if(S.troca[fid]?.t===o.t){delete S.troca[fid].t;delete S.troca[fid].f}}
+    S.off=S.off.filter(x=>x!==fid);if(!$('vis').checked)S.off.push(fid);
+  }
+  if(!salva()){S=JSON.parse(antes);return erro('Sem espaço para salvar neste navegador.')}
+  figuras();chat();$('ficha').close();
+};
+$('tira').onclick=()=>{S.fotos=S.fotos.filter(f=>f.id!==fid);delete S.troca[fid];salva();figuras();chat();$('ficha').close()};
+
+$('logo').src=desenho('feliz');
+lerVozes();if(syn)syn.onvoiceschanged=lerVozes;
+if(!PASTAS[S.pasta])S.pasta='Falas';if(!['figuras','letras','eu'].includes(S.modo))S.modo='figuras';
+figuras();teclas();chat();modo(S.modo);
+addEventListener('pointerdown',()=>{abreAudio();if(!vozAparelho()||S.voz==='dora')carrega('dora').catch(()=>{})},{once:true});
+}
+</script>
+</body></html>

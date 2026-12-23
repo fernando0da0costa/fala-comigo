@@ -1,0 +1,58 @@
+# Guia técnico
+
+HTML, CSS e JavaScript puros. Sem build, sem servidor próprio, sem dependências de JavaScript.
+
+## Arquivos
+
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | Tela, estilos e toda a lógica |
+| `simbolos.js` | `PASTAS`, `PERGUNTAS`, `FRASES` e `DESENHOS` (SVG) |
+| `voz.js` | Posição de cada fala dentro do áudio: `[início, duração]` |
+| `voz-audio.js` | Voz gravada de reserva (MP3 em base64), carregada só quando necessária |
+| `fala-comigo.html` | Versão de arquivo único, com tudo embutido |
+| `gerar-arquivo-unico.py` | Refaz o `fala-comigo.html` depois de uma mudança |
+
+Nada usa `fetch`, porque o navegador bloqueia isso quando a página é aberta direto do disco.
+
+## Acrescentar uma figura
+
+Em `simbolos.js`:
+
+```js
+PASTAS.Comer        // acrescente { id: "kiwi", t: "Kiwi" } no fim
+FRASES.quero.kiwi   // "Eu quero kiwi" (opcional)
+DESENHOS.kiwi       // "<svg ...>...</svg>"
+```
+
+Coloque sempre no fim da pasta, para as outras não mudarem de lugar. O `id` não pode se repetir. `FRASES` tem três grupos: `sentir` para a pasta Sentir, `dor` para Dor e `quero` para as demais. Falas, Frases, Bichos e Emojis dizem só o nome da figura.
+
+## Voz
+
+```
+diz(partes)
+  voz do navegador em pt-BR existe?  -> speechSynthesis
+  não existe ou não respondeu?       -> trecho de voz-audio.js
+```
+
+- Só entram vozes `pt-BR`. As de `pt-PT` são ignoradas.
+- `TONS` define altura e velocidade por emoção.
+- Texto livre fora de `voz.js` só é lido com a voz do navegador.
+- Palavra toda em maiúsculas é convertida para minúsculas, senão algumas vozes soletram.
+
+## Dados e privacidade
+
+Tudo fica no `localStorage`, na chave `falacomigo.v1`: conversa (últimas 100 mensagens), fotos, sons e ajustes. A página não envia esses dados a nenhum servidor do projeto. Duas ressalvas:
+
+- a fonte Nunito é baixada do Google Fonts;
+- algumas vozes do navegador, como as do Google no Chrome, podem processar o texto pela internet.
+
+Limpar os dados do navegador apaga tudo, e não há cópia de segurança. O limite costuma ser de cerca de 5 MB.
+
+## Limites conhecidos
+
+- Navegadores embutidos em aplicativos podem não ter leitura em voz alta.
+- A voz gravada pode soar estranha em letras e palavras soltas.
+- O endereço na internet não funciona offline. Sem internet, use o `fala-comigo.html` baixado; a fonte muda para uma do aparelho.
+- Cada lugar guarda os próprios dados: figuras criadas no arquivo baixado não aparecem no endereço da internet.
+- No iPhone, abrir um arquivo HTML baixado pode mostrar só uma prévia sem funcionar. Nesse caso, use o endereço da internet.
