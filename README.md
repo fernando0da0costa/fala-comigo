@@ -36,6 +36,10 @@ No plano gratuito do GitHub, o repositório precisa ser público.
 - [Guia técnico](docs/TECNICO.md): arquivos, dados, voz e como acrescentar figuras
 - [Licenças](LICENCAS.md): desenhos, voz e fonte
 
+## Licença
+
+[MIT](LICENSE). Famílias, escolas e terapeutas podem usar, copiar e adaptar, mantendo o aviso de autoria. Desenhos, voz e fonte têm [licenças próprias](LICENCAS.md).
+
 ## Aviso
 
 Esta é uma ferramenta de apoio em fase de teste. Ela não faz diagnóstico e não substitui fonoaudiólogo, terapeuta ou médico.

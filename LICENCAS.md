@@ -4,7 +4,7 @@
 - **Voz gravada:** gerada com o modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), licença Apache 2.0.
 - **Fonte:** [Nunito](https://fonts.google.com/specimen/Nunito), SIL Open Font License, carregada do Google Fonts.
 
-O código deste projeto ainda não tem licença definida pelo autor.
+O código e os guias deste projeto usam a licença MIT, no arquivo [LICENSE](LICENSE). Os itens acima seguem as próprias licenças.
 
 ## Texto da licença MIT (Fluent Emoji)
 
