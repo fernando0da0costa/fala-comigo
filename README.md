@@ -15,19 +15,11 @@ Chat falante com figuras, em português do Brasil, para crianças autistas não 
 
 ## Como usar
 
-**Pela internet:** https://fernando0da0costa.github.io/fala-comigo/ (funciona depois que o GitHub Pages for ativado)
+**Pela internet:** https://fernando0da0costa.github.io/fala-comigo/
 
 **Sem internet e sem servidor:** baixe o arquivo [fala-comigo.html](fala-comigo.html) e abra no Chrome com dois cliques. Está tudo dentro dele: figuras, letras e voz de reserva.
 
 O `index.html` também abre direto, desde que os arquivos `.js` estejam na mesma pasta.
-
-## Ativar o GitHub Pages
-
-1. No repositório, abra **Settings → Pages**.
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Escolha a branch `main`, a pasta `/ (root)` e salve.
-
-No plano gratuito do GitHub, o repositório precisa ser público.
 
 ## Documentação
 
