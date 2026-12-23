@@ -2,6 +2,7 @@
 
 - **Desenhos:** [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Copyright (c) Microsoft Corporation, licença MIT. Foram compactados, e parte deles recebeu montagem própria (família, vem, barriga, garganta). Massinha, blocos e balanço são desenhos deste projeto.
 - **Voz gravada:** gerada com o modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), licença Apache 2.0.
+- **Voz do vídeo:** gerada com o Piper, voz `pt_BR-cadu-medium`, treinada com dados CC0.
 - **Fonte:** [Nunito](https://fonts.google.com/specimen/Nunito), SIL Open Font License, carregada do Google Fonts.
 
 O código e os guias deste projeto usam a licença MIT, no arquivo [LICENSE](LICENSE). Os itens acima seguem as próprias licenças.

@@ -2,7 +2,9 @@
 
 Chat falante com figuras, em português do Brasil, para crianças autistas não verbais ou com pouca fala. A criança toca numa figura ou escreve com letras, e a página lê a mensagem em voz alta. O adulto responde no mesmo chat.
 
-<img src="docs/tela.png" width="280" alt="Tela do chat: balões azuis com figuras em cima e o teclado de figuras embaixo">
+<a href="https://fernando0da0costa.github.io/fala-comigo/docs/demo.mp4"><img src="docs/demo.gif" width="320" alt="Demonstração: toque em Banana vira a frase falada Eu quero banana, e a criança responde Estou feliz"></a>
+
+▶ [Ver o vídeo com som (30 segundos)](https://fernando0da0costa.github.io/fala-comigo/docs/demo.mp4)
 
 ## O que tem
 

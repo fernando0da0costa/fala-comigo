@@ -2,6 +2,12 @@
 
 Para quem convive com uma criança autista que não fala, ou fala pouco.
 
+## Veja funcionando
+
+[Vídeo de 30 segundos](https://fernando0da0costa.github.io/fala-comigo/docs/demo.mp4): pedir uma comida, responder a uma pergunta, escrever uma palavra e dizer "Eu te amo".
+
+A voz do vídeo foi colocada na gravação. Na página, a voz é a do seu aparelho.
+
 ## Antes de começar
 
 Não falar não é o mesmo que não entender. Fale com a criança normalmente, e trate cada toque numa figura como fala de verdade.
