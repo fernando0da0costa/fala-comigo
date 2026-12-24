@@ -23,6 +23,8 @@ Chat falante com figuras, em português do Brasil, para crianças autistas não 
 
 **Pela internet:** https://fernando0da0costa.github.io/fala-comigo/
 
+**Como aplicativo:** abra o endereço acima no Chrome e toque em **Instalar**. No iPhone, use o Safari: **Compartilhar → Adicionar à Tela de Início**. Depois da primeira abertura, funciona sem internet.
+
 **Sem internet e sem servidor:** baixe o arquivo [fala-comigo.html](fala-comigo.html) e abra no Chrome com dois cliques. Está tudo dentro dele: figuras, letras e voz de reserva.
 
 O `index.html` também abre direto, desde que os arquivos `.js` estejam na mesma pasta.

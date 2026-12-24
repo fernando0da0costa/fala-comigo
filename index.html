@@ -3,6 +3,11 @@
 <title>Fala comigo</title>
 <meta name="claude:search" content="Chat falante em português com teclado de figuras. A criança toca numa figura ou escreve com letras, a mensagem aparece num balão e é lida em voz alta; um adulto pergunta no mesmo chat. Fundo amarelo claro, balões azuis e desenhos coloridos em relevo. Também chamada de prancha de comunicação alternativa, CAA ou AAC.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#ffeebf">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Fala comigo">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
 <style>
 /* Conversa em cima, teclado de figuras embaixo. Cada pasta tem uma cor. */
@@ -156,6 +161,9 @@ dialog #icones button{padding:6px;min-height:56px;background:none;border:3px sol
 <div class="f"><button id="guarda" class="p">Salvar</button><button id="tira" class="x"></button></div>
 </div></dialog>
 <dialog id="painel" aria-labelledby="pt"><div class="top"><h2 id="pt">Ajustes</h2><button data-fecha>Fechar</button></div><div>
+<div id="inst"><h3>Instalar como aplicativo</h3>
+<p id="instp"></p>
+<button id="instb" class="p" hidden>Instalar</button></div>
 <h3>Cor da tela</h3>
 <div class="tema" id="tema" role="group" aria-label="Cor da tela"><button data-t="claro">Claro</button><button data-t="escuro">Escuro</button></div>
 <h3>Figuras</h3>
@@ -458,7 +466,7 @@ A.onpointerup=A.onpointerleave=A.onpointercancel=()=>{clearTimeout(seg);A.classL
 A.oncontextmenu=e=>e.preventDefault();
 A.onclick=e=>{if(e.detail===0&&!$('painel').open)abre();else if(!abriu)aviso('Segure o botão Ajustes por um segundo.','',null,2500)};
 document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-function tema(){document.documentElement.dataset.tema=S.tema;$('tema').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tema))}
+function tema(){document.documentElement.dataset.tema=S.tema;document.querySelector('meta[name=theme-color]').content=S.tema==='escuro'?'#1c1f33':'#ffeebf';$('tema').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tema))}
 $('tema').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){S.tema=t;tema();salva()}};tema();
 function qualTeclado(){$('tecl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='abc')===(S.teclado==='abc')))}
 $('tecl').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){S.teclado=ordem=k;acentos=false;qualTeclado();teclas();salva()}};qualTeclado();
@@ -552,6 +560,36 @@ $('grade').oncontextmenu=e=>e.preventDefault();
 $('logo').src=desenho('feliz');
 lerVozes();if(syn)syn.onvoiceschanged=lerVozes;
 if(!PASTAS[S.pasta]&&S.pasta!=='Favoritos')S.pasta='Falas';if(!['figuras','letras','eu'].includes(S.modo))S.modo='figuras';
+// ---------- aplicativo: instalar, abrir sem internet e atualizar. Só no site; o arquivo aberto do disco não instala
+const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const noSite=self===top&&(location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator;
+let convite=null,mexeu=false;
+addEventListener('pointerdown',()=>mexeu=true,{once:true,capture:true});
+function instalar(){
+  $('inst').hidden=instalado||!noSite;$('instb').hidden=!convite;
+  $('instp').textContent=convite?'Fica com ícone na tela do aparelho, abre em tela cheia e funciona sem internet.'
+    :/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.'
+    :'No Chrome, abra o menu de três pontos e toque em Instalar aplicativo ou Adicionar à tela inicial.';
+}
+async function pedeInstalar(){const c=convite;if(!c)return;convite=null;aviso('');await c.prompt();await c.userChoice;instalar()}
+$('instb').onclick=pedeInstalar;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;instalar();
+  if(!S.convidou){S.convidou=1;salva();aviso('Quer instalar como aplicativo?','Instalar',pedeInstalar,15000)}});
+addEventListener('appinstalled',()=>{convite=null;$('inst').hidden=true;aviso('Instalado. Procure o ícone na tela do aparelho.','',null,5000)});
+instalar();
+if(noSite){
+  if(instalado)navigator.storage?.persist?.().catch(()=>{});
+  const tinha=!!navigator.serviceWorker.controller;let foi=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi){foi=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(r=>{
+    // ninguém tocou ainda: atualiza na hora. Se já está em uso, pergunta, para não cortar a conversa
+    const nova=w=>{if(!navigator.serviceWorker.controller)return;const vai=()=>w.postMessage('atualizar');mexeu?aviso('Tem uma versão nova.','Atualizar',vai):vai()};
+    if(r.waiting)nova(r.waiting);
+    r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')nova(w)})});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+  }).catch(()=>{});
+}
+
 figuras();teclas();chat();modo(S.modo);
 addEventListener('pointerdown',()=>{abreAudio();if(!vozAparelho()||S.voz==='dora')carrega('dora').catch(()=>{})},{once:true});
 }

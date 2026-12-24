@@ -66,10 +66,19 @@ Limpar os dados do navegador apaga tudo, e não há cópia de segurança. O limi
 
 O campo fica em `#meio`, junto do chat, para o teclado não mudar de lugar quando o texto cresce. `#txt` é um `<textarea>` com `inputmode="none"`: o teclado do celular não abre, e o menu de colar e selecionar continua sendo o do sistema. `poeTexto()` insere na posição do cursor e `palavra()` devolve a palavra onde ele está. Em navegadores antigos, sem suporte a `inputmode`, o teclado do celular pode abrir.
 
+## Aplicativo instalável
+
+- `app.webmanifest` tem o nome, as cores e os ícones de `icones/`.
+- `sw.js` guarda os arquivos no aparelho e serve sempre a mesma versão completa, para não misturar arquivos novos e antigos.
+- **Depois de qualquer mudança, rode `python3 gerar-arquivo-unico.py`.** Ele troca `VERSAO` no `sw.js`. Sem isso, quem já abriu o site continua vendo a versão antiga.
+- Se ninguém tocou na tela ainda, a versão nova entra na hora. Se já está em uso, aparece o aviso **Atualizar**.
+- Um arquivo novo que precise funcionar sem internet deve entrar na lista `ARQUIVOS`.
+
 ## Limites conhecidos
 
 - Navegadores embutidos em aplicativos podem não ter leitura em voz alta.
 - A voz gravada pode soar estranha em letras e palavras soltas.
-- O endereço na internet não funciona offline. Sem internet, use o `fala-comigo.html` baixado; a fonte muda para uma do aparelho.
+- O site só funciona sem internet depois de aberto uma vez com internet. A voz sem internet depende de o aparelho ter a voz em português baixada; se não tiver, entra a gravada.
+- No `fala-comigo.html` baixado, a fonte muda para uma do aparelho.
 - Cada lugar guarda os próprios dados: figuras criadas no arquivo baixado não aparecem no endereço da internet.
 - No iPhone, abrir um arquivo HTML baixado pode mostrar só uma prévia sem funcionar. Nesse caso, use o endereço da internet.

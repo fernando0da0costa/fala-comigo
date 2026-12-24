@@ -17,9 +17,10 @@ A página é uma forma de **comunicação alternativa**: figuras, letras e voz d
 ## Preparar a página
 
 1. Abra no Chrome ou no Safari, no aparelho que vai ficar com a criança.
-2. Segure **Ajustes** por 1 segundo e toque em **Testar a voz**.
-3. Toque em **Começar com poucas**. Ficam as 6 primeiras figuras de cada pasta, e as 12 de Falas.
-4. Em **Editar figuras**, use o **+** para criar figuras com foto do que ela mais gosta: o copo, o brinquedo, as pessoas da casa.
+2. Instale como aplicativo: segure **Ajustes** por 1 segundo e toque em **Instalar**. No iPhone, use **Compartilhar → Adicionar à Tela de Início** e só depois cadastre fotos e favoritos, porque o aplicativo guarda os dados separado do Safari.
+3. Segure **Ajustes** por 1 segundo e toque em **Testar a voz**.
+4. Toque em **Começar com poucas**. Ficam as 6 primeiras figuras de cada pasta, e as 12 de Falas.
+5. Em **Editar figuras**, use o **+** para criar figuras com foto do que ela mais gosta: o copo, o brinquedo, as pessoas da casa.
 
 Se ela já usa símbolos na escola ou na terapia, ponha as mesmas imagens aqui.
 
