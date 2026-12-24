@@ -37,14 +37,17 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 .b:last-child{font-size:25px;animation:sobe .25s ease-out}.b:last-child img{width:76px;height:76px}
 @keyframes sobe{from{transform:translateY(16px) scale(.92);opacity:0}}
 #vazio{margin:auto;text-align:center;color:var(--fraco);max-width:20em}#vazio img{width:84px}
+.b{position:relative}.b:has(.cor){padding-right:40px;min-height:44px}.b .cor{top:50%;right:6px;margin-top:-15px;width:30px;height:30px;padding:6px;color:inherit}.b .cor svg{width:18px;height:18px}.b .cor.sim{color:#ff9dbb}.b.eu .cor.sim{color:#e11d62}
 </style>
 <div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
 <div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
 
 <style>
 #tec{background:var(--pn);border-radius:28px 28px 0 0;display:flex;flex-direction:column;min-height:0;box-shadow:0 -4px 24px #0000001a}
-#modos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 12px 6px;background:light-dark(#f1eef7,#1c1f33);border-radius:18px;padding:4px}
-#modos button{border-radius:14px;color:var(--fraco);font-weight:800}
+#modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 12px 6px;background:light-dark(#f1eef7,#1c1f33);border-radius:18px;padding:4px}
+#modos button{border-radius:14px;color:var(--fraco);font-weight:800;font-size:14px;line-height:1.1;display:grid;justify-items:center;gap:2px;padding:5px 0}
+#modos img{width:26px;height:26px;object-fit:contain}
+@media(min-width:560px){#modos button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}}
 #modos [aria-pressed=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 4px #0003}
 #aviso{margin:0 12px 6px;padding:4px 6px 4px 14px;background:#ffd84d;color:#2b2a3d;border-radius:16px;display:flex;align-items:center;gap:10px;min-height:44px}#aviso span{flex:1;line-height:1.2}#aviso button{background:#2b2a3d;color:#fff;padding:0 14px}
 #linha{display:flex;gap:6px;margin:0 12px 6px}
@@ -53,8 +56,8 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #linha button{width:56px;min-height:56px;display:grid;place-items:center;background:light-dark(#f1eef7,#3b4060)}
 #linha #manda{background:var(--azul)}
 #pastas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:0 8px 6px;border-bottom:2px solid var(--linha)}
-#pastas button{border-radius:14px;padding:3px 0 4px;font-size:13px;line-height:1.1;font-weight:800;color:var(--fraco);display:grid;justify-items:center;gap:1px}
-#pastas img{width:26px;height:26px}
+#pastas button{border-radius:14px;padding:3px 0 4px;font-size:13.5px;line-height:1.1;font-weight:800;color:var(--fraco);display:grid;justify-items:center;gap:2px}
+#pastas img,#pastas svg{width:32px;height:32px;padding:0}#pastas svg{padding:3px}
 #pastas [aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--k) 26%,transparent)}
 @media(min-width:1000px){#pastas img{width:34px;height:34px}}
 #grade{flex:1;overflow-y:auto;padding:10px 12px 16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(var(--w,92px),1fr));grid-auto-rows:max-content;align-content:start}
@@ -80,7 +83,7 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #rapidas{display:flex;flex-wrap:wrap;gap:8px}#rapidas button{background:light-dark(#e8efff,#3b4060);padding:6px 16px;font-weight:800}
 </style>
 <section id="tec">
-<div id="modos"><button data-modo="figuras">Figuras</button><button data-modo="letras">Letras</button><button data-modo="eu">Adulto</button></div>
+<div id="modos"><button data-modo="favoritos">Favoritos</button><button data-modo="figuras">Figuras</button><button data-modo="letras">Letras</button><button data-modo="eu">Frases</button></div>
 <div id="aviso" role="status" hidden><span></span><button></button></div>
 <div id="linha"><div id="frase"></div>
 <button id="apaga" aria-label="Apagar"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h15v16H10L3 14zM14 11l6 6M20 11l-6 6"/></svg></button>
@@ -108,13 +111,34 @@ dialog .tema{display:grid;grid-template-columns:1fr 1fr;gap:8px}dialog .tema but
 dialog .tema [data-t=claro]{background:#ffeebf;color:#2b2a3d}dialog .tema [data-t=escuro]{background:#1c1f33;color:#fff}dialog .tema [aria-pressed=true]{border-color:var(--azul);box-shadow:0 0 0 2px var(--pn) inset}
 #fimg{display:block;width:120px;height:120px;object-fit:contain;border-radius:20px;margin:0 auto}
 dialog li{margin:8px 0}dialog ul{padding-left:20px}dialog a{color:light-dark(#1d4fc4,#9dbbff)}dialog p{margin:8px 0}dialog small{font-size:14px}
+#icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;height:188px;align-content:start;overflow-y:auto;border:2px solid var(--linha);border-radius:14px;padding:6px;margin-top:6px}
+dialog #icones button{padding:6px;min-height:56px;background:none;border:3px solid transparent}#icones img{width:100%;height:38px;object-fit:contain;display:block}dialog #icones [aria-pressed=true]{border-color:var(--azul);background:light-dark(#e8efff,#3b4060)}
+#prev{display:flex;align-items:center;gap:14px}#prev .c{width:110px;flex:none;--k:#db2777;min-height:104px}#prev .b{animation:none;font-size:17px;flex:1 1 0;max-width:none;flex-wrap:nowrap;align-self:center}#prev .b:last-child img{width:40px;height:40px}#prev .b img{width:40px;height:40px}
+.cor{position:absolute;top:2px;right:2px;width:26px;height:26px;padding:5px;color:light-dark(#8d879c,#9a9cba)}.cor[data-fav]{cursor:pointer}.cor svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.cor.sim{color:#e11d62}.cor.sim svg{fill:currentColor}
+#conf{width:min(340px,88vw);text-align:center}#conf>div{padding:22px 20px}#cfi{width:96px;height:96px;object-fit:contain;border-radius:14px}#conf h2{font-size:22px;margin:10px 0 2px}#cfn{font-size:18px;margin:4px 0 18px;overflow-wrap:anywhere}.cfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cfb button{min-height:54px;padding:0 8px}
+.vz{grid-column:1/-1;margin:4px 0;color:var(--fraco)}
+.nova i{position:absolute;inset:0;border-radius:20px;background:var(--k);opacity:.25;transform:scaleY(0);transform-origin:bottom}.nova.seg i{transform:none;transition:transform 1s linear}
 </style>
+<dialog id="conf" aria-labelledby="cft"><div><img id="cfi" alt=""><h2 id="cft"></h2><p id="cfn"></p><div class="cfb"><button id="cfc">Cancelar</button><button id="cfs"></button></div></div></dialog>
+<dialog id="fr" aria-labelledby="frt"><div class="top"><h2 id="frt"></h2><button data-fecha>Fechar</button></div><div>
+<div id="prev"></div>
+<label>O que a página fala<input id="ffala" maxlength="140" autocomplete="off" placeholder="Quero ligar para a vovó"></label>
+<label>Nome curto no cartão<input id="fcurto" maxlength="18" autocomplete="off" placeholder="Vovó"></label>
+<label>Desenho<input id="fbusca" autocomplete="off" placeholder="Procurar: vovó, telefone, casa"></label>
+<div id="icones"></div>
+<label>Ou uma foto sua<input id="ffoto" type="file" accept="image/*"></label>
+<label>Som gravado por você (opcional)<input id="fsom" type="file" accept="audio/*"></label>
+<label class="l"><input id="ffav" type="checkbox">Favorita: aparece em Favoritos, com um coração</label>
+<p id="fdiz" role="status"></p>
+<div class="f"><button id="fouve">Ouvir</button><button id="fsalva" class="p">Salvar frase</button><button id="ftira" class="x">Excluir</button></div>
+</div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft"></h2><button data-fecha>Fechar</button></div><div>
 <img id="fimg" alt="">
 <label>Nome<input id="nome" maxlength="40" autocomplete="off"></label>
 <label>Trocar por uma foto sua<input id="foto" type="file" accept="image/*"></label>
 <label>Som gravado por você (opcional)<input id="som" type="file" accept="audio/*"></label>
 <label class="l"><input id="vis" type="checkbox">Mostrar esta figura para ele</label>
+<label class="l"><input id="favo" type="checkbox">Favorita: aparece também em Favoritos</label>
 <p id="diz" role="status"></p>
 <div class="f"><button id="guarda" class="p">Salvar</button><button id="tira" class="x"></button></div>
 </div></dialog>
@@ -153,18 +177,20 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // ---------- estado (fica só neste navegador; mesma chave das versões anteriores)
 const KEY='falacomigo.v1';
-let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false,tema:'claro'};
+let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false,tema:'claro',minhas:[],fav:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!S.leitura){S.leitura=1;if(!S.voz||S.voz==='gravada'||S.voz==='dora')S.voz='auto'}
 if(!S.chat){S.chat=1;S.pasta='Falas';S.modo='figuras';S.frase=[]}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{return false}};
 
 const uri={};
-const daPasta=p=>[...PASTAS[p].map(w=>({...w,...S.troca[w.id]})),...S.fotos.filter(f=>f.p===p)];
+const daPasta=p=>p==='Favoritos'?S.fav.map(acha).filter(Boolean):[...PASTAS[p].map(w=>({...w,...S.troca[w.id]})),...S.fotos.filter(f=>f.p===p),...(p==='Frases'?S.minhas:[])];
 const todas=()=>Object.keys(PASTAS).flatMap(daPasta);
+const minha=id=>S.minhas.some(m=>m.id===id);
+const origem=id=>Object.keys(PASTAS).find(p=>daPasta(p).some(w=>w.id===id));
 const acha=id=>todas().find(w=>w.id===id);
 const desenho=k=>uri[k]??='data:image/svg+xml,'+encodeURIComponent(DESENHOS[k]);
-const figura=w=>w.foto||desenho(w.id);
+const figura=w=>w.foto||desenho(w.d||w.id);
 const img=w=>`<img alt="" src="${esc(figura(w))}">`;
 
 // ---------- voz: a leitura do navegador em português do Brasil; a gravada só entra se ela não existir
@@ -223,39 +249,81 @@ function diz(partes){ // partes: palavras, '#A' para o nome da letra, ou {som} g
 // ---------- conversa
 function chat(){
   $('limpar').hidden=!S.conversa.length;
-  $('chat').innerHTML=S.conversa.map((m,i)=>`<button class="b ${m.de==='eu'?'eu':'ele'}" data-i="${i}">${(m.f||[]).map(id=>id&&acha(id)).filter(Boolean).slice(0,6).map(img).join('')}<span>${esc(m.t)}</span></button>`).join('')||`<div id="vazio"><img alt="" src="${esc(desenho('oi'))}"><br>Toque numa figura para falar</div>`;
+  $('chat').innerHTML=S.conversa.map((m,i)=>`<button class="b ${m.de==='eu'?'eu':'ele'}" data-i="${i}">${(m.f||[]).map(id=>id&&acha(id)).filter(Boolean).slice(0,6).map(img).join('')}<span>${esc(m.t)}</span>${m.esc?`<span class="cor${S.fav.includes(salvaDe(m)?.id)?' sim':''}" data-sf="${i}">${CORACAO}</span>`:''}</button>`).join('')||`<div id="vazio"><img alt="" src="${esc(desenho('oi'))}"><br>Toque numa figura para falar</div>`;
   $('chat').scrollTop=1e6;
 }
-const poe=(de,t,f,p)=>{S.conversa.push({de,t,f,p,h:Date.now()});S.conversa=S.conversa.slice(-100);salva();chat()};
-$('chat').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const m=S.conversa[b.dataset.i],w=m.f?.length===1&&acha(m.f[0]);diz(w?.som&&m.p?.length>1?[m.p[0],{som:w.som}]:(m.p||[m.t]).map(p=>typeof p==='string'?p:m.t))};
+const poe=(de,t,f,p,esc)=>{S.conversa.push({de,t,f,p,h:Date.now(),...(esc&&{esc:1})});S.conversa=S.conversa.slice(-100);salva();chat()};
+// texto escrito vira frase salva: AS MAIÚSCULAS do teclado ficam normais, e o desenho vem das palavras
+const limpa=t=>{const x=t===t.toUpperCase()?t.toLowerCase():t;return x[0].toUpperCase()+x.slice(1)};
+const salvaDe=m=>S.minhas.find(w=>norm(w.f)===norm(m.t));
+const curto=f=>{let c='';for(const p of f.split(/\s+/)){if((c+' '+p).trim().length>22)break;c=(c+' '+p).trim()}return c||f.slice(0,22)};
+function salvaEscrita(m){
+  let w=salvaDe(m);
+  if(w&&S.fav.includes(w.id))return favorita(w.id);
+  const f=limpa(m.t),d=[...(m.f||[]),...figurasDe(m.t)].filter(id=>DESENHOS[id]).sort((a,b)=>/quero/.test(a)-/quero/.test(b))[0]||'segredo';
+  confirma(false,w||{d},w?.f||f,()=>{
+    if(!w){w={id:'m'+Date.now(),f,t:curto(f),d};S.minhas=[...S.minhas,w]}
+    S.fav=[...S.fav,w.id];salva();figuras();chat();
+    aviso('Salva nos Favoritos.','Mudar',()=>{aviso('');abreFrase(w)},6000)});
+}
+$('chat').onclick=e=>{const sf=e.target.closest('[data-sf]');if(sf)return salvaEscrita(S.conversa[sf.dataset.sf]);
+  const b=e.target.closest('[data-i]');if(!b)return;const m=S.conversa[b.dataset.i],w=m.f?.length===1&&acha(m.f[0]);diz(w?.som&&m.p?.length>1?[m.p[0],{som:w.som}]:(m.p||[m.t]).map(p=>typeof p==='string'?p:m.t))};
 
 // ---------- teclado de figuras
-const COR={Falas:'#2563eb',Comer:'#f97316',Brincar:'#ec4899',Fazer:'#0891b2',Sentir:'#eab308',Dor:'#ef4444',Lugares:'#16a34a',Pessoas:'#8b5cf6',Frases:'#0d9488',Bichos:'#a16207',Coisas:'#64748b',Emojis:'#d946ef'};
-const CAPA={Falas:'_estrela',Comer:'maca',Brincar:'brincar',Fazer:'banho',Sentir:'feliz',Dor:'dor',Lugares:'carro',Pessoas:'familia',Frases:'teamo',Bichos:'leao',Coisas:'mochila',Emojis:'erisada'};
-const NOMEP={Lugares:'Passear'};
-let edita=false;
+const FIXAS=['Falas','Frases','Comer','Brincar','Dor'];
+const COR={Favoritos:'#db2777',Falas:'#2563eb',Comer:'#f97316',Brincar:'#ec4899',Fazer:'#0891b2',Sentir:'#eab308',Dor:'#ef4444',Lugares:'#16a34a',Pessoas:'#8b5cf6',Frases:'#0d9488',Bichos:'#a16207',Coisas:'#64748b',Emojis:'#d946ef'};
+const CAPA={Favoritos:'gostei',Falas:'_estrela',Comer:'maca',Brincar:'brincar',Fazer:'banho',Sentir:'feliz',Dor:'dor',Lugares:'carro',Pessoas:'familia',Frases:'teamo',Bichos:'leao',Coisas:'mochila',Emojis:'erisada'};
+const NOMEP={Lugares:'Passear',Frases:'Dizer'};
+let edita=false,menu=false;
 function figuras(){
   document.body.classList.toggle('edita',edita);
-  $('pastas').innerHTML=Object.keys(PASTAS).map(p=>`<button data-p="${p}" aria-pressed="${p===S.pasta}" style="--k:${COR[p]}"><img alt="" src="${esc(desenho(CAPA[p]))}">${NOMEP[p]||p}</button>`).join('');
-  $('grade').style.setProperty('--k',COR[S.pasta]);$('grade').style.setProperty('--w',S.tam+'px');
-  $('grade').innerHTML=daPasta(S.pasta).map(w=>`<button class="c${S.off.includes(w.id)?' off':''}" data-id="${esc(w.id)}">${img(w)}${esc(w.t)}</button>`).join('')+(edita?'<button class="c nova" data-nova="1"><b>+</b>Nova figura</button>':'');
+  marca();const fora=!FIXAS.includes(S.pasta)&&S.pasta!=='Favoritos',aba=(p,on,k,d,t)=>`<button data-p="${p}" aria-pressed="${on}" style="--k:${k}">${d}${t}</button>`;
+  $('pastas').innerHTML=FIXAS.map(p=>aba(p,!menu&&p===S.pasta,COR[p],`<img alt="" src="${esc(desenho(CAPA[p]))}">`,NOMEP[p]||p)).join('')
+    +aba('+',menu||fora,fora&&!menu?COR[S.pasta]:'#64748b',fora&&!menu?`<img alt="" src="${esc(desenho(CAPA[S.pasta]))}">`:PONTOS,fora&&!menu?(NOMEP[S.pasta]||S.pasta):'Mais');
+  const G=$('grade');G.style.setProperty('--w',S.tam+'px');G.style.setProperty('--k',COR[S.pasta]);
+  if(menu){G.innerHTML=Object.keys(PASTAS).filter(p=>!FIXAS.includes(p)).map(p=>`<button class="c" data-p="${p}" style="--k:${COR[p]}"><img alt="" src="${esc(desenho(CAPA[p]))}">${NOMEP[p]||p}</button>`).join('');return}
+  const V=S.pasta==='Favoritos',R=S.pasta==='Frases',nova='<button class="c nova" id="novaf" data-novaf="1"><i></i><b>+</b>Nova frase</button>';
+  // coração: o cheio tira dos favoritos em qualquer pasta; o vazio só aparece em Dizer e no modo de edição
+  const cor=w=>{const f=S.fav.includes(w.id),toca=f||R||edita;return toca?`<span class="cor${f?' sim':''}"${toca?` data-fav="${esc(w.id)}"`:''}>${CORACAO}</span>`:''};
+  const L=daPasta(S.pasta);
+  G.innerHTML=(R?nova:'')+L.map(w=>`<button class="c${S.off.includes(w.id)&&!V?' off':''}" data-id="${esc(w.id)}">${img(w)}${esc(w.t)}${cor(w)}</button>`).join('')
+    +(V&&!L.length?'<p class="vz">Toque no coração de uma frase para ela aparecer aqui.</p>':'')+(V?nova:edita&&!R?'<button class="c nova" data-nova="1"><b>+</b>Nova figura</button>':'');
 }
-const abrePasta=p=>{S.pasta=p;figuras();$('grade').scrollTop=0;$('pastas').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});salva()};
+const CORACAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11.200-8.500 11.200z"/></svg>';
+const PONTOS='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="currentColor"><rect x="2" y="2" width="9.500" height="9.500" rx="3"/><rect x="14.500" y="2" width="9.500" height="9.500" rx="3"/><rect x="2" y="14.500" width="9.500" height="9.500" rx="3"/><rect x="14.500" y="14.500" width="9.500" height="9.500" rx="3"/></g></svg>';
+// adicionar e remover sempre pedem confirmação
+let aoSim=null;
+function confirma(tira,w,texto,f){aoSim=f;$('cft').textContent=tira?'Remover dos Favoritos?':'Adicionar aos Favoritos?';$('cfi').src=figura(w);$('cfn').textContent=texto;$('cfs').textContent=tira?'Remover':'Adicionar';$('cfs').className=tira?'x':'p';$('conf').showModal();$('cfc').focus()}
+$('cfc').onclick=()=>$('conf').close();$('cfs').onclick=()=>{$('conf').close();aoSim?.()};
+function favorita(id){const tem=S.fav.includes(id),w=acha(id);
+  confirma(tem,w,w.t,()=>{const y=$('grade').scrollTop;S.fav=tem?S.fav.filter(x=>x!==id):[...S.fav,id];salva();figuras();chat();$('grade').scrollTop=y;
+    if(!edita)aviso(tem?'Saiu dos Favoritos.':'Entrou nos Favoritos.','',null,2500)})}
+const abrePasta=p=>{menu=p==='+';if(!menu)S.pasta=p;figuras();$('grade').scrollTop=0;salva()};
 $('pastas').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abrePasta(b.dataset.p)};
-const COMECO={Falas:'',Frases:'',Bichos:'',Emojis:'',Sentir:'Estou ',Dor:'Está doendo '};
+const COMECO={Favoritos:'',Falas:'',Frases:'',Bichos:'',Emojis:'',Sentir:'Estou ',Dor:'Está doendo '};
 function fraseDe(w,p){const o=PASTAS[p].some(x=>x.id===w.id&&x.t===w.t),f=FRASES[{Dor:'dor',Sentir:'sentir'}[p]||'quero'][w.id];
   return COMECO[p]===''||w.id==='dar'?w.t:o&&f?f:(COMECO[p]??'Eu quero ')+w.t[0].toLowerCase()+w.t.slice(1)}
 const pisca=b=>{b.classList.add('on');setTimeout(()=>b.classList.remove('on'),250)};
 $('grade').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p)return abrePasta(b.dataset.p);
+  const cf=e.target.closest('[data-fav]');if(cf)return favorita(cf.dataset.fav);
   if(b.dataset.nova)return abreFicha();
-  const w=acha(b.dataset.id);if(edita)return abreFicha(w);
+  if(b.dataset.novaf){if(edita||e.detail===0)abreFrase();else if(!abriuF)aviso('Segure o + por um segundo para criar.','',null,2500);return}
+  const w=acha(b.dataset.id),P=origem(w.id);if(edita)return minha(w.id)?abreFrase(w):abreFicha(w);
   pisca(b);
-  if(S.montar){S.frase.push({id:w.id});frase();return diz([w.som?{som:w.som}:w.t])}
-  const t=fraseDe(w,S.pasta),ini=(COMECO[S.pasta]??'Eu quero ').trim();
-  const p=w.som?[...(ini?[ini]:[]),{som:w.som}]:[COMECO[S.pasta]===''&&w.f||t];
-  aviso('');diz(p);poe('ele',t,[w.id],p.map(x=>x.som?w.t:x));
+  if(S.montar&&!minha(w.id)){S.frase.push({id:w.id});frase();return diz([w.som?{som:w.som}:w.t])}
+  const t=minha(w.id)?w.f:fraseDe(w,P),ini=(COMECO[P]??'Eu quero ').trim();
+  const p=w.som?[...(ini?[ini]:[]),{som:w.som}]:[COMECO[P]===''&&w.f||t];
+  aviso('');falaLivre(p);poe('ele',t,[w.id],p.map(x=>x.som?t:x));
 };
+
+// frase que não está gravada, num aparelho sem voz do Brasil: fala só as palavras conhecidas, em vez de soletrar
+function falaLivre(p){
+  if(p.some(x=>x.som)||temGravado(p)||vozAparelho())return diz(p);
+  diz(p.join(' ').split(/\s+/).map(x=>x.replace(/[.,!?]/g,'')).filter(x=>TAB[x.toLowerCase()]));
+  aviso('Aqui não há leitura em português do Brasil. Abra a página no Chrome para ouvir a frase inteira.','Entendi',()=>aviso(''));
+}
 
 // ---------- linha de escrita
 const pt=i=>i.x??acha(i.id)?.t??'';
@@ -268,7 +336,7 @@ $('frase').onclick=()=>{if(S.frase.length)diz([S.frase.map(pt).join(' ')])};
 $('manda').onclick=()=>{clearTimeout(lendo);if(!S.frase.length)return;
   const um=S.frase.length===1&&S.frase[0].x&&todas().find(w=>norm(w.t)===norm(S.frase[0].x));
   const t=S.frase.map((i,n)=>n&&i.id?pt(i).toLowerCase():pt(i)).join(' ');
-  diz([t]);poe('ele',t,um?[um.id]:S.frase.map(i=>i.id).filter(Boolean),[t]);S.frase=[];frase()};
+  diz([t]);poe('ele',t,um?[um.id]:S.frase.map(i=>i.id).filter(Boolean),[t],1);S.frase=[];frase()};
 $('apaga').onclick=()=>{clearTimeout(lendo);const l=S.frase.at(-1);if(l?.x?.length>1){l.x=l.x.slice(0,-1);l.fim=0}else S.frase.pop();frase()};
 
 // ---------- letras
@@ -297,19 +365,19 @@ $('dica').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;clearTi
 
 // ---------- o adulto fala no mesmo chat, com figuras das palavras
 const IR={'Você quer comer?':'Comer','Hora de comer.':'Comer','Você quer brincar?':'Brincar','Como você está?':'Sentir','Onde dói?':'Dor','Aonde você quer ir?':'Lugares','Vamos sair?':'Lugares','Quer brincar comigo?':'Brincar','Está com fome?':'Comer','Está com sede?':'Comer','Você está triste?':'Sentir','Quem é?':'Pessoas'};
-const DIC={quer:'quero',quero:'quero',doi:'dor',doendo:'dor',ajudar:'ajuda',espera:'esperar',come:'comer',bebe:'beber',brinca:'brincar',dorme:'dormir',amo:'gostei',mostra:'olhar',tomar:'',com:'',do:'',de:'',me:'',os:'',as:'',a:''};
+const DIC={quer:'quero',quero:'quero',doi:'dor',doendo:'dor',ajudar:'ajuda',espera:'esperar',come:'comer',bebe:'beber',brinca:'brincar',dorme:'dormir',amo:'gostei',mostra:'olhar',tomar:'',com:'',da:'',do:'',de:'',me:'',os:'',as:'',a:''};
 const figurasDe=t=>[...new Set(norm(t).split(/[^a-z]+/).filter(p=>p.length>1).map(p=>p in DIC?DIC[p]:todas().find(w=>{const k=norm(w.t).split(' ');return k.at(-1)===p||k.length===1&&k[0]===p})?.id).filter(id=>id&&acha(id)))];
-function adulto(t){
+function adulto(t,esc){
   let p=[t],falta=false;
   if(!temGravado(p)&&!vozAparelho()){p=t.split(/\s+/).map(x=>x.replace(/[.,!?]/g,'')).filter(x=>TAB[x.toLowerCase()]);falta=true}
-  diz(p);poe('eu',t,figurasDe(t),p.length?p:[t]);
+  diz(p);poe('eu',t,figurasDe(t),p.length?p:[t],esc);
   if(/\?\s*$/.test(t)){modo('figuras');abrePasta(IR[t]||'Falas')}
   if(falta)aviso('Aqui não há leitura em português do Brasil. Abra a página no Chrome para ouvir texto livre.','Entendi',()=>aviso(''));
 }
 $('rapidas').innerHTML=PERGUNTAS.map(q=>`<button>${esc(q)}</button>`).join('');
 $('rapidas').onclick=e=>{const b=e.target.closest('button');if(b)adulto(b.textContent)};
 const rasc=v=>{try{v?localStorage.setItem(KEY+'.msg',v):localStorage.removeItem(KEY+'.msg')}catch{}};
-$('envia').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';rasc('');$('msg').blur();adulto(t)}};
+$('envia').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';rasc('');$('msg').blur();adulto(t,1)}};
 $('msg').oninput=()=>rasc($('msg').value);
 try{$('msg').value=localStorage.getItem(KEY+'.msg')||''}catch{}
 
@@ -317,9 +385,17 @@ try{$('msg').value=localStorage.getItem(KEY+'.msg')||''}catch{}
 let some;
 function aviso(t,b,f,ms){clearTimeout(some);const a=$('aviso');a.hidden=!t;if(!t)return;a.firstChild.textContent=t;a.lastChild.hidden=!b;a.lastChild.textContent=b||'';a.lastChild.onclick=f;if(ms)some=setTimeout(()=>a.hidden=true,ms)}
 function modo(m){S.modo=m;$('figuras').style.display=m==='figuras'?'contents':'none';$('letras').hidden=m!=='letras';$('eu').hidden=m!=='eu';$('linha').hidden=!(m==='letras'||m==='figuras'&&S.montar&&!edita);
-  document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m));frase()}
-const fimEdita=()=>{edita=false;aviso('');figuras();modo(S.modo)};
-$('modos').onclick=e=>{const m=e.target.closest('[data-modo]')?.dataset.modo;if(m){if(edita)fimEdita();if(m!==S.modo)S.frase=[];aviso('');modo(m)}};
+  marca();frase()}
+function marca(){const f=S.pasta==='Favoritos'&&!menu,m=S.modo==='figuras'&&f?'favoritos':S.modo;$('pastas').hidden=f;$('grade').style.borderTop=f?'2px solid var(--linha)':'';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m))}
+for(const [m,d] of Object.entries({figuras:'feliz',favoritos:'gostei',letras:'_abc',eu:'segredo'}))document.querySelector(`[data-modo=${m}]`).insertAdjacentHTML('afterbegin',`<img alt="" src="${esc(desenho(d))}">`);
+const fimEdita=()=>{edita=menu=false;aviso('');figuras();modo(S.modo)};
+$('modos').onclick=e=>{const b=e.target.closest('[data-modo]')?.dataset.modo;if(!b)return;
+  const m=b==='favoritos'?'figuras':b;menu=false;
+  if(m==='figuras'){if(S.pasta!=='Favoritos')S.ultima=S.pasta;S.pasta=b==='favoritos'?'Favoritos':S.ultima||'Falas'}
+  if(m!==S.modo)S.frase=[];
+  if(edita&&m!=='figuras')edita=false;
+  if(!edita)aviso('');
+  figuras();$('grade').scrollTop=0;modo(m)};
 
 // ---------- ajustes: abre segurando 1 segundo
 const A=$('adulto');let seg,abriu;
@@ -356,7 +432,7 @@ function abreFicha(w){
   $('ft').textContent=w?'Mudar figura':'Nova figura em '+(NOMEP[S.pasta]||S.pasta);
   $('fimg').hidden=!w;if(w)$('fimg').src=figura(w);
   $('nome').value=w?.t||'';$('foto').value=$('som').value='';$('diz').textContent='';
-  $('vis').checked=!S.off.includes(fid);$('vis').parentNode.hidden=!w;
+  $('vis').checked=!S.off.includes(fid);$('vis').parentNode.hidden=!w;$('favo').checked=S.fav.includes(fid);$('favo').parentNode.hidden=!w;
   $('tira').textContent=minha?'Excluir figura':'Voltar ao original';$('tira').hidden=!w||!minha&&!S.troca[fid];
   $('ficha').showModal();
 }
@@ -377,15 +453,50 @@ $('guarda').onclick=async()=>{
     if(meu)Object.assign(meu,{t,...n});
     else{const o=Object.values(PASTAS).flat().find(w=>w.id===fid);if(t!==acha(fid).t){n.t=t;n.f=t}if(Object.keys(n).length)S.troca[fid]={...S.troca[fid],...n};if(S.troca[fid]?.t===o.t){delete S.troca[fid].t;delete S.troca[fid].f}}
     S.off=S.off.filter(x=>x!==fid);if(!$('vis').checked)S.off.push(fid);
+    if($('favo').checked!==S.fav.includes(fid))S.fav=$('favo').checked?[...S.fav,fid]:S.fav.filter(x=>x!==fid);
   }
   if(!salva()){S=JSON.parse(antes);return erro('Sem espaço para salvar neste navegador.')}
   figuras();chat();$('ficha').close();
 };
-$('tira').onclick=()=>{S.fotos=S.fotos.filter(f=>f.id!==fid);delete S.troca[fid];salva();figuras();chat();$('ficha').close()};
+$('tira').onclick=()=>{if(S.fotos.some(f=>f.id===fid))S.fav=S.fav.filter(x=>x!==fid);S.fotos=S.fotos.filter(f=>f.id!==fid);delete S.troca[fid];salva();figuras();chat();$('ficha').close()};
+
+// ---------- minhas frases: nome curto + desenho chamam uma frase inteira
+let fr=null,abriuF,segF;
+const minhaVisao=()=>({t:$('fcurto').value.trim()||'Nome',f:$('ffala').value.trim()||'A frase aparece aqui',d:fr.d,foto:fr.foto});
+function mostraFrase(){const w=minhaVisao();$('prev').innerHTML=`<div class="c">${img(w)}${esc(w.t)}</div><div class="b ele">${img(w)}<span>${esc(w.f)}</span></div>`}
+function icones(){const q=norm($('fbusca').value.trim()),v=new Set;
+  $('icones').innerHTML=Object.keys(PASTAS).flatMap(p=>PASTAS[p]).filter(w=>(!q||norm(w.t).includes(q))&&!v.has(DESENHOS[w.id])&&v.add(DESENHOS[w.id])).map(w=>`<button type="button" data-d="${esc(w.id)}" title="${esc(w.t)}" aria-label="${esc(w.t)}" aria-pressed="${!fr.foto&&w.id===fr.d}"><img alt="" loading="lazy" src="${esc(desenho(w.id))}"></button>`).join('')||'<p style="grid-column:1/-1">Nenhum desenho com esse nome. Tente outra palavra ou use uma foto.</p>'}
+function abreFrase(w){
+  fr=w?{...w}:{id:null,d:'segredo'};
+  $('frt').textContent=w?'Mudar frase':'Nova frase';$('ffala').value=w?.f||'';$('fcurto').value=w?.t||'';
+  $('fbusca').value=$('ffoto').value=$('fsom').value='';$('fdiz').textContent='';$('ftira').hidden=!w;$('ffav').checked=!w||S.fav.includes(w.id);
+  mostraFrase();icones();$('fr').showModal();
+}
+$('ffala').oninput=$('fcurto').oninput=mostraFrase;$('fbusca').oninput=icones;
+$('icones').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d){fr.d=d;delete fr.foto;$('ffoto').value='';mostraFrase();$('icones').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d))}};
+$('ffoto').onchange=async e=>{const f=e.target.files[0];if(f)try{fr.foto=await lerFoto(f);mostraFrase();icones()}catch{$('fdiz').textContent='Não consegui abrir essa foto. Tente outra, em JPG ou PNG.'}};
+$('fouve').onclick=()=>{const t=$('ffala').value.trim();if(t)falaLivre([t])};
+$('fsalva').onclick=async()=>{
+  const f=$('ffala').value.trim(),a=$('fsom').files[0],erro=m=>$('fdiz').textContent=m;
+  if(!f)return erro('Escreva a frase que a página vai falar.');
+  const n={...fr,f,t:$('fcurto').value.trim()||f.slice(0,18)};
+  if(a){if(a.size>600000)return erro('Som muito grande. Grave até uns 10 segundos.');
+    try{await abreAudio().decodeAudioData(await a.arrayBuffer());n.som=await new Promise(ok=>{const l=new FileReader;l.onload=()=>ok(l.result);l.readAsDataURL(a)})}catch{return erro('Não consegui abrir esse som. Tente MP3 ou M4A.')}}
+  const antes=S.minhas,favs=S.fav;
+  if(n.id)S.minhas=S.minhas.map(m=>m.id===n.id?n:m);else{n.id='m'+Date.now();S.minhas=[...S.minhas,n]}
+  if($('ffav').checked!==S.fav.includes(n.id))S.fav=$('ffav').checked?[...S.fav,n.id]:S.fav.filter(x=>x!==n.id);
+  if(!salva()){S.minhas=antes;S.fav=favs;return erro('Sem espaço para salvar neste navegador.')}
+  figuras();chat();$('fr').close();$('grade').querySelector(`[data-id="${n.id}"]`)?.scrollIntoView({block:'center'});
+};
+$('ftira').onclick=()=>{S.minhas=S.minhas.filter(m=>m.id!==fr.id);S.fav=S.fav.filter(x=>x!==fr.id);salva();figuras();chat();$('fr').close()};
+// criar frase pede toque longo, para a criança não abrir sem querer
+$('grade').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-novaf]');abriuF=false;if(!b||edita)return;b.classList.add('seg');segF=setTimeout(()=>{abriuF=true;b.classList.remove('seg');abreFrase()},1000)});
+for(const x of['pointerup','pointercancel','pointerleave'])$('grade').addEventListener(x,()=>{clearTimeout(segF);$('novaf')?.classList.remove('seg')});
+$('grade').oncontextmenu=e=>e.preventDefault();
 
 $('logo').src=desenho('feliz');
 lerVozes();if(syn)syn.onvoiceschanged=lerVozes;
-if(!PASTAS[S.pasta])S.pasta='Falas';if(!['figuras','letras','eu'].includes(S.modo))S.modo='figuras';
+if(!PASTAS[S.pasta]&&S.pasta!=='Favoritos')S.pasta='Falas';if(!['figuras','letras','eu'].includes(S.modo))S.modo='figuras';
 figuras();teclas();chat();modo(S.modo);
 addEventListener('pointerdown',()=>{abreAudio();if(!vozAparelho()||S.voz==='dora')carrega('dora').catch(()=>{})},{once:true});
 }

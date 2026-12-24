@@ -27,6 +27,15 @@ DESENHOS.kiwi       // "<svg ...>...</svg>"
 
 Coloque sempre no fim da pasta, para as outras não mudarem de lugar. O `id` não pode se repetir. `FRASES` tem três grupos: `sentir` para a pasta Sentir, `dor` para Dor e `quero` para as demais. Falas, Frases, Bichos e Emojis dizem só o nome da figura.
 
+## Favoritos e frases próprias
+
+```js
+S.fav      // ["banana", "m1798..."]  ids na ordem em que foram marcados
+S.minhas   // [{ id, t: "Vovó", f: "Quero ligar para a vovó", d: "vova", foto?, som? }]
+```
+
+`t` é o nome no cartão, `f` é o que a página fala e `d` é o `id` do desenho. A pasta `Frases` do código aparece na tela com o nome **Dizer**; o `id` antigo foi mantido para não perder dados salvos. `FIXAS` define as pastas à vista, e as outras ficam em **Mais**.
+
 ## Voz
 
 ```

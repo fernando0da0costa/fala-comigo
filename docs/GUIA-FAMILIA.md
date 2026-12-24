@@ -23,6 +23,18 @@ A página é uma forma de **comunicação alternativa**: figuras, letras e voz d
 
 Se ela já usa símbolos na escola ou na terapia, ponha as mesmas imagens aqui.
 
+## Favoritos e frases próprias
+
+O botão **Favoritos** junta o que a criança mais usa.
+
+- **Marcar uma frase:** em **Figuras → Dizer**, toque no coração do cartão e confirme.
+- **Marcar qualquer figura:** segure **Ajustes** por 1 segundo, toque em **Editar figuras** e depois no coração.
+- **Criar uma frase:** segure **+ Nova frase** por 1 segundo. Escreva a frase inteira, dê um nome curto e escolha um desenho ou uma foto. O cartão "Vovó" pode falar "Quero ligar para a vovó".
+- **Salvar algo já escrito:** toque no coração ao lado da mensagem, no chat.
+- **Remover:** toque no coração vermelho e confirme. A figura continua na pasta dela.
+
+O botão **Frases** tem perguntas e respostas prontas para o adulto usar com a criança.
+
 ## Primeira semana
 
 | Dias | O que fazer |
@@ -53,7 +65,7 @@ Os dias são uma sugestão. Siga o ritmo da criança.
 
 ## A frase "Alguém me machucou"
 
-Está na pasta Frases porque toda criança precisa ter como contar isso. Explique com calma o que significa.
+Está em **Figuras → Dizer** porque toda criança precisa ter como contar isso. Explique com calma o que significa.
 
 Se ela tocar nessa figura, fique calmo, agradeça por ela contar e não a pressione com muitas perguntas. Um toque pode ser engano, mas leve a sério: observe sinais no corpo e mudanças de comportamento. No Brasil, o **Disque 100** recebe denúncias de violência contra crianças, e o **190** atende emergências.
 
