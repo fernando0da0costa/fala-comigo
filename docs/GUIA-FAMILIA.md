@@ -37,7 +37,8 @@ O botão **Frases** tem perguntas e respostas prontas para o adulto usar com a c
 
 ## Escrever e corrigir
 
-- Em **Letras**, a caixa cresce até 3 linhas e depois rola. Toque no meio do texto para corrigir ali, ou segure para colar e selecionar.
+- Em **Letras**, a caixa fica dentro do chat. Ela cresce até 3 linhas e depois rola, sem mexer no teclado. Toque no meio do texto para corrigir ali, ou segure para colar e selecionar.
+- **QWERTY ou ABC:** escolha em **Ajustes → Teclado das letras** qual abre primeiro. Use o mesmo que a escola ou a terapia usam, se houver.
 - **Mensagem com erro:** toque no lápis do balão, corrija e envie. O mesmo balão é trocado.
 - Não corrija a escrita da criança o tempo todo. Se deu para entender, responda primeiro.
 

@@ -30,7 +30,8 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 @media(max-width:380px){h1{font-size:18px}#adulto,#limpar{padding:0 10px}}
 #adulto i{position:absolute;inset:0;background:var(--azul);opacity:.3;transform:scaleX(0);transform-origin:left}
 #adulto.seg i{transform:none;transition:transform 1s linear}
-#chat{overflow-y:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 88% 108%,var(--sol) 0 38%,transparent 38.3%)}
+#meio{display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 88% 108%,var(--sol) 0 38%,transparent 38.3%)}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px}
 #chat>:first-child{margin-top:auto}
 .b{flex:none;max-width:84%;align-self:flex-start;background:var(--pn);border-radius:22px 22px 22px 6px;padding:8px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;text-align:left;font-size:19px;line-height:1.2;font-weight:800;box-shadow:0 2px 0 #0000000f}
 .b.ele{align-self:flex-end;background:var(--azul);color:#fff;border-radius:22px 22px 6px 22px}
@@ -41,12 +42,16 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 .b{position:relative}.b:has(.cor){padding-right:72px;min-height:44px}.b .lapis{right:38px!important}.b.ed{outline:3px dashed #ffb400;outline-offset:2px}.b .cor{top:50%;right:6px;margin-top:-15px;width:30px;height:30px;padding:6px;color:inherit}.b .cor svg{width:18px;height:18px}.b .cor.sim{color:#ff9dbb}.b.eu .cor.sim{color:#e11d62}
 </style>
 <div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
-<div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
+<div id="meio"><div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
+<div id="aviso" role="status" hidden><span></span><button></button></div>
+<div id="linha"><div id="frase"></div><textarea id="txt" class="cresce" rows="1" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva aqui" placeholder="Escreva aqui"></textarea>
+<button id="apaga" aria-label="Apagar"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h15v16H10L3 14zM14 11l6 6M20 11l-6 6"/></svg></button>
+<button id="manda" aria-label="Falar e enviar"><svg width="28" height="28" viewBox="0 0 28 28" fill="#fff"><path d="M3 4l22 10L3 24l3-8.500 10-1.500-10-1.500z"/></svg></button></div></div>
 
 <style>
 #tec{background:var(--pn);border-radius:28px 28px 0 0;display:flex;flex-direction:column;min-height:0;box-shadow:0 -4px 24px #0000001a}
-@media(orientation:portrait){#app.let{grid-template-rows:auto minmax(0,1fr) minmax(0,2.5fr)}}
-#letras{overflow-y:auto}#app.let #dica{min-height:44px}#app.let #teclas{min-height:150px}#app.let #teclas button{min-height:30px}
+@media(orientation:portrait){#app.let{grid-template-rows:auto minmax(140px,1fr) auto}#app.let #teclas{flex:none;height:clamp(156px,34vh,300px)}}
+#letras{overflow-y:auto}#app.let #dica{min-height:44px}
 #modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 12px 6px;background:light-dark(#f1eef7,#1c1f33);border-radius:18px;padding:4px}
 #modos button{border-radius:14px;color:var(--fraco);font-weight:800;font-size:14px;line-height:1.1;display:grid;justify-items:center;gap:2px;padding:5px 0}
 #modos img{width:26px;height:26px;object-fit:contain}
@@ -54,7 +59,9 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #modos [aria-pressed=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 4px #0003}
 #aviso{margin:0 12px 6px;padding:4px 6px 4px 14px;background:#ffd84d;color:#2b2a3d;border-radius:16px;display:flex;align-items:center;gap:10px;min-height:44px}#aviso span{flex:1;line-height:1.2}#aviso button{background:#2b2a3d;color:#fff;padding:0 14px}
 #linha{display:flex;gap:6px;margin:0 12px 6px}
-#linha{align-items:flex-end}
+#linha{align-items:flex-end;margin:0 12px 10px}#linha>div,#txt{background:var(--pn)!important;border-color:var(--azul)!important}#linha button{box-shadow:0 2px 0 #0000000f}#linha #apaga{background:var(--pn)}
+#adulto,#limpar{flex:none}@media(orientation:landscape) and (max-width:900px){header{padding:6px 10px;gap:6px}h1{font-size:16px}#adulto,#limpar{padding:0 10px;font-size:15px}#logo{width:30px;height:30px}}
+#app.let .b:last-child{font-size:19px}#app.let .b:last-child img{width:40px;height:40px}#app.let .b img{width:40px;height:40px}
 #linha>div{flex:1;min-height:56px;max-height:98px;border:2px solid var(--linha);border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:0 8px;padding:12px 14px;overflow-y:auto;font-size:22px;line-height:28px;font-weight:800;overflow-wrap:anywhere;scroll-behavior:smooth}
 #linha>div:has(img){padding:4px 12px}
 #txt{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:12px 14px;font-size:22px;line-height:28px;font-weight:800;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}#txt::placeholder{font-size:16px;color:var(--fraco)}
@@ -78,10 +85,13 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #dica{display:flex;gap:6px;overflow-x:auto;flex:none;min-height:48px}
 #dica button{flex:none;background:light-dark(#e8efff,#3b4060);display:flex;align-items:center;gap:6px;padding:2px 14px 2px 8px;font-weight:800}#dica img{width:40px;height:40px;object-fit:contain}
 #dica p{margin:auto;color:var(--fraco);font-size:15px}
-#teclas{flex:1;display:grid;gap:5px;max-height:460px;min-height:190px}
-#teclas button{background:light-dark(#f1eef7,#3b4060);font-size:clamp(21px,6vw,32px);font-weight:800;line-height:1;padding:0;min-height:36px;border-radius:12px}
+#teclas{flex:1;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(90,minmax(0,1fr));gap:5px 0;max-height:420px;margin:0 -8px;min-height:150px}
+#teclas button{grid-column:span 10;margin:0 1.5px;background:light-dark(#f1eef7,#3b4060);font-size:clamp(24px,7.4vw,38px);font-weight:800;line-height:1;padding:0;min-height:0;border-radius:10px;display:grid;place-items:center}
+@media(max-height:600px){#app.let #dica{display:none}#app.let #teclas{min-height:110px}#app.let #modos{margin-top:6px}#app.let #modos button{min-height:40px;padding:3px 0}#app.let #extra button{min-height:40px}}
+#teclas button:nth-child(-n+10),#teclas button:nth-child(n+20){grid-column:span 9}
+#teclas button.ap{grid-column:span 18;background:light-dark(#ded9ea,#50567c)}#teclas svg{width:32px;height:32px}
 #teclas .v{background:light-dark(#ffe08a,#7a5c10)}#teclas .on{background:var(--azul);color:#fff}
-#extra{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#extra button{border:2px solid var(--linha)}
+#extra{display:grid;grid-template-columns:1fr 2.4fr 1fr;gap:6px}#extra button{border:2px solid var(--linha);min-height:52px;font-weight:800;padding:0 2px;font-size:15px}#extra #espaco{background:light-dark(#f1eef7,#3b4060);font-size:17px}
 #eu{flex:1;overflow-y:auto;padding:0 12px 14px}
 #eu form{display:flex;gap:6px;position:sticky;top:0;background:var(--pn);padding-bottom:10px}
 #msg{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:14px 14px;-webkit-user-select:text;user-select:text}
@@ -91,12 +101,8 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 </style>
 <section id="tec">
 <div id="modos"><button data-modo="favoritos">Favoritos</button><button data-modo="figuras">Figuras</button><button data-modo="letras">Letras</button><button data-modo="eu">Frases</button></div>
-<div id="aviso" role="status" hidden><span></span><button></button></div>
-<div id="linha"><div id="frase"></div><textarea id="txt" class="cresce" rows="1" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva aqui" placeholder="Escreva aqui"></textarea>
-<button id="apaga" aria-label="Apagar"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h15v16H10L3 14zM14 11l6 6M20 11l-6 6"/></svg></button>
-<button id="manda" aria-label="Falar e enviar"><svg width="28" height="28" viewBox="0 0 28 28" fill="#fff"><path d="M3 4l22 10L3 24l3-8.500 10-1.500-10-1.500z"/></svg></button></div>
 <div id="figuras" style="display:contents"><nav id="pastas" aria-label="Pastas"></nav><div id="grade"></div></div>
-<div id="letras"><div id="dica"></div><div id="teclas"></div><div id="extra"><button id="ordem"></button><button id="acento"></button><button id="espaco">Espaço</button></div></div>
+<div id="letras"><div id="dica"></div><div id="teclas"></div><div id="extra"><button id="ordem"></button><button id="espaco">Espaço</button><button id="acento"></button></div></div>
 <div id="eu"><form id="envia"><textarea id="msg" class="cresce" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Escreva para ele" placeholder="Escreva para ele"></textarea><button>Dizer</button></form><div id="rapidas"></div></div>
 </section></div>
 
@@ -156,6 +162,9 @@ dialog #icones button{padding:6px;min-height:56px;background:none;border:3px sol
 <div class="f"><button id="editar" class="p">Editar figuras</button><button id="poucas">Começar com poucas</button><button id="todas">Mostrar todas</button></div>
 <label>Tamanho<select id="tam"><option value="78">Pequeno</option><option value="96">Médio</option><option value="140">Grande</option></select></label>
 <label class="l"><input id="montar" type="checkbox">Juntar várias figuras antes de falar</label>
+<h3>Teclado das letras</h3>
+<div class="tema" id="tecl" role="group" aria-label="Teclado que abre primeiro"><button data-k="qwerty">QWERTY</button><button data-k="abc">ABC</button></div>
+<p>É o que abre primeiro. O outro continua a um toque, dentro de Letras.</p>
 <h3>Voz</h3>
 <label>Voz<select id="voz"></select></label>
 <p id="semvoz" hidden>Aqui não há leitura em português do Brasil, então a página usa a voz gravada. Abra a página no Chrome ou no Safari para usar a leitura do navegador.</p>
@@ -505,7 +514,7 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // ---------- estado (fica só neste navegador; mesma chave das versões anteriores)
 const KEY='falacomigo.v1';
-let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false,tema:'claro',minhas:[],fav:[]};
+let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,teclado:'qwerty',voz:'auto',letra:false,montar:false,tema:'claro',minhas:[],fav:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!S.leitura){S.leitura=1;if(!S.voz||S.voz==='gravada'||S.voz==='dora')S.voz='auto'}
 S.txt??='';if(S.frase.some(i=>i.x!=null)){S.txt=S.frase.map(i=>i.x||'').join(' ').trim();S.frase=[]}
@@ -669,9 +678,10 @@ function falaLivre(p){
 const pt=i=>i.x??acha(i.id)?.t??'';
 function frase(){
   S.frase=S.frase.filter(i=>acha(i.id));const L=S.modo==='letras';
-  $('frase').hidden=L;$('txt').hidden=!L;
+  $('frase').hidden=L;$('txt').hidden=!L;$('apaga').hidden=L;
   $('frase').innerHTML=S.frase.map(i=>img(acha(i.id))).join('')||'<em>Toque nas figuras</em>';
   if(L){if($('txt').value!==S.txt)$('txt').value=S.txt;cresce($('txt'))}
+  if(!$('linha').hidden)$('chat').scrollTop=1e6;
   $('frase').scrollTop=1e5;dicas();salva();
 }
 $('frase').onclick=()=>{if(S.frase.length)diz([S.frase.map(pt).join(' ')])};
@@ -686,12 +696,12 @@ $('apaga').onclick=()=>{clearTimeout(lendo);
   const x=$('txt'),a=x.selectionStart,b=x.selectionEnd;if(a!==b)poeTexto('',a,b);else if(a)poeTexto('',a-1,a)};
 
 // ---------- letras
-let acentos=false,lendo;
+// ABC e QWERTY têm o mesmo formato: 10, 9 e 8 teclas, com Apagar no fim. S.teclado diz qual abre primeiro
+let acentos=false,lendo,ordem=S.teclado==='abc'?'abc':'qwerty';
+const TECLADOS={abc:'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ',qwerty:'QWERTYUIOPASDFGHJKLZXCVBNMÇ',acentos:'1234567890ÁÂÃÀÉÊÍÓÔÕÚÜ?!.,-'};
 function teclas(){
-  const L=acentos?'ÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789':S.ordem==='abc'?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'QWERTYUIOPASDFGHJKLÇZXCVBNM';
-  $('teclas').style.gridTemplateColumns=`repeat(${S.ordem==='abc'||acentos?7:10},minmax(0,1fr))`;
-  $('teclas').innerHTML=[...L].map(c=>`<button data-l="${c}"${/[AEIOU]/.test(norm(c).toUpperCase())?' class="v"':''}>${c}</button>`).join('');
-  $('ordem').textContent=S.ordem==='abc'?'QWERTY':'ABC';$('acento').textContent=acentos?'Letras':'Ã É 1 2';
+  $('teclas').innerHTML=[...TECLADOS[acentos?'acentos':ordem]].map(c=>`<button data-l="${c}"${/[AEIOU]/.test(norm(c).toUpperCase())?' class="v"':''}>${c}</button>`).join('')+`<button class="ap" data-ap="1" aria-label="Apagar">${$('apaga').innerHTML}</button>`;
+  $('ordem').textContent=ordem==='abc'?'QWERTY':'ABC';$('acento').textContent=acentos?'Letras':'Ã É 1 2';
 }
 // campo de verdade: dá para segurar, selecionar, copiar, colar e pôr o cursor no meio do texto
 const X=$('txt');
@@ -701,18 +711,21 @@ function poeTexto(t,a=X.selectionStart,b=X.selectionEnd){X.setRangeText(t,a,b,'e
 function palavra(){const v=X.value,c=X.selectionStart,a=v.slice(0,c).search(/\S+$/),i=a<0?c:a,f=c+(v.slice(c).match(/^\S+/)?.[0].length||0);return [i,f,v.slice(i,f)]}
 const limpaP=p=>p.replace(/[.,!?;:]+$/,'');
 function leDepois(){clearTimeout(lendo);lendo=setTimeout(()=>{const p=limpaP(palavra()[2]);if(S.modo==='letras'&&p.length>1)diz([p])},S.letra?1200:600)}
-$('teclas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const c=b.dataset.l,min=/\p{Ll}/u.test(S.txt);
+$('teclas').onclick=e=>{if(e.target.closest('[data-ap]'))return $('apaga').click();const b=e.target.closest('[data-l]');if(!b)return;const c=b.dataset.l,min=/\p{Ll}/u.test(S.txt);
   poeTexto(min?c.toLowerCase():c);pisca(b);
   // depois de uma pausa curta, lê a palavra inteira que está escrita
   const p=palavra()[2];clearTimeout(lendo);
-  if(S.letra||p.length===1)diz(['#'+(c==='Ç'?c:norm(c).toUpperCase())]);
+  if(/[\p{L}\d]/u.test(c)&&(S.letra||p.length===1))diz(['#'+(c==='Ç'?c:norm(c).toUpperCase())]);
   if(p.length>1)leDepois()};
 X.oninput=e=>{S.txt=X.value;frase();if(!/paste|drop/i.test(e.inputType||''))leDepois()};
 X.onclick=X.onkeyup=()=>dicas();
 X.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('manda').click()}};
 // tocar no teclado da página não tira o cursor do campo
 for(const k of['teclas','extra','apaga','dica'])$(k).addEventListener('mousedown',e=>e.preventDefault());
-$('ordem').onclick=()=>{S.ordem=S.ordem==='abc'?'qwerty':'abc';acentos=false;teclas();salva()};
+$('ordem').onclick=()=>{ordem=ordem==='abc'?'qwerty':'abc';acentos=false;teclas()};
+// segurar Apagar continua apagando
+let apg;$('teclas').addEventListener('pointerdown',e=>{if(e.target.closest('[data-ap]'))apg=setTimeout(function rep(){$('apaga').click();apg=setTimeout(rep,110)},500)});
+for(const x of['pointerup','pointercancel','pointerleave'])$('teclas').addEventListener(x,()=>clearTimeout(apg));
 $('acento').onclick=()=>{acentos=!acentos;teclas()};
 $('espaco').onclick=()=>{clearTimeout(lendo);const p=limpaP(palavra()[2]),c=X.selectionStart;if(!S.txt||/\s$/.test(X.value.slice(0,c)))return;poeTexto(' ');if(p)diz([p])};
 function dicas(){
@@ -744,7 +757,7 @@ requestAnimationFrame(()=>cresce($('msg')));
 
 // ---------- telas e avisos
 let some;
-function aviso(t,b,f,ms){clearTimeout(some);const a=$('aviso');a.hidden=!t;if(!t)return;a.firstChild.textContent=t;a.lastChild.hidden=!b;a.lastChild.textContent=b||'';a.lastChild.onclick=f;if(ms)some=setTimeout(()=>a.hidden=true,ms)}
+function aviso(t,b,f,ms){requestAnimationFrame(()=>{if(!editando)$('chat').scrollTop=1e6});clearTimeout(some);const a=$('aviso');a.hidden=!t;if(!t)return;a.firstChild.textContent=t;a.lastChild.hidden=!b;a.lastChild.textContent=b||'';a.lastChild.onclick=f;if(ms)some=setTimeout(()=>a.hidden=true,ms)}
 function modo(m){S.modo=m;$('figuras').style.display=m==='figuras'?'contents':'none';$('letras').hidden=m!=='letras';$('eu').hidden=m!=='eu';$('linha').hidden=!(m==='letras'||m==='figuras'&&S.montar&&!edita);
   $('app').classList.toggle('let',m==='letras');marca();frase();if(m==='letras')$('chat').scrollTop=1e6}
 function marca(){const f=S.pasta==='Favoritos'&&!menu,m=S.modo==='figuras'&&f?'favoritos':S.modo;$('pastas').hidden=f;$('grade').style.borderTop=f?'2px solid var(--linha)':'';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m))}
@@ -768,6 +781,8 @@ A.onclick=e=>{if(e.detail===0&&!$('painel').open)abre();else if(!abriu)aviso('Se
 document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function tema(){document.documentElement.dataset.tema=S.tema;$('tema').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tema))}
 $('tema').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){S.tema=t;tema();salva()}};tema();
+function qualTeclado(){$('tecl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='abc')===(S.teclado==='abc')))}
+$('tecl').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){S.teclado=ordem=k;acentos=false;qualTeclado();teclas();salva()}};qualTeclado();
 $('vel').value=S.vel;$('tam').value=S.tam;$('letra').checked=S.letra;$('tom').checked=S.tom!==false;$('montar').checked=S.montar;
 $('voz').onchange=e=>{S.voz=e.target.value;muda=false;falhas=0;salva();diz(['Eu quero banana'])};
 $('vel').onchange=e=>{S.vel=+e.target.value;salva()};

@@ -58,9 +58,13 @@ Tudo fica no `localStorage`, na chave `falacomigo.v1`: conversa (últimas 100 me
 
 Limpar os dados do navegador apaga tudo, e não há cópia de segurança. O limite costuma ser de cerca de 5 MB.
 
+## Teclado
+
+`TECLADOS` guarda as três telas (`qwerty`, `abc`, `acentos`), todas com 10, 9 e 8 teclas mais Apagar. Para mudar a ordem, mantenha 27 caracteres. `S.teclado` é o que abre primeiro e `ordem` é o que está na tela.
+
 ## Campo de texto
 
-`#txt` é um `<textarea>` com `inputmode="none"`: o teclado do celular não abre, e o menu de colar e selecionar continua sendo o do sistema. `poeTexto()` insere na posição do cursor e `palavra()` devolve a palavra onde ele está. Em navegadores antigos, sem suporte a `inputmode`, o teclado do celular pode abrir.
+O campo fica em `#meio`, junto do chat, para o teclado não mudar de lugar quando o texto cresce. `#txt` é um `<textarea>` com `inputmode="none"`: o teclado do celular não abre, e o menu de colar e selecionar continua sendo o do sistema. `poeTexto()` insere na posição do cursor e `palavra()` devolve a palavra onde ele está. Em navegadores antigos, sem suporte a `inputmode`, o teclado do celular pode abrir.
 
 ## Limites conhecidos
 
