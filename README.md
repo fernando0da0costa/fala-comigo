@@ -12,6 +12,7 @@ Chat falante com figuras, em português do Brasil, para crianças autistas não 
 - Favoritos num toque: figuras e frases marcadas com o coração, sempre com confirmação
 - Frases próprias: um nome curto e um desenho chamam uma frase inteira
 - Teclado de letras que lê a palavra inteira e sugere figuras
+- Mensagem escrita pode ser corrigida no próprio balão, com o lápis
 - 44 frases prontas para o adulto, além de texto livre
 - Tom de voz que muda conforme a emoção
 - Tela clara (padrão) ou escura, em Ajustes

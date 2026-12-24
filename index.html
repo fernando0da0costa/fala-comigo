@@ -12,7 +12,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.cresce{resize:none;line-height:24px;max-height:100px;overflow-y:auto}
 button{border:0;border-radius:16px;min-height:44px;cursor:pointer;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 [hidden]{display:none!important}
@@ -37,13 +38,15 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 .b:last-child{font-size:25px;animation:sobe .25s ease-out}.b:last-child img{width:76px;height:76px}
 @keyframes sobe{from{transform:translateY(16px) scale(.92);opacity:0}}
 #vazio{margin:auto;text-align:center;color:var(--fraco);max-width:20em}#vazio img{width:84px}
-.b{position:relative}.b:has(.cor){padding-right:40px;min-height:44px}.b .cor{top:50%;right:6px;margin-top:-15px;width:30px;height:30px;padding:6px;color:inherit}.b .cor svg{width:18px;height:18px}.b .cor.sim{color:#ff9dbb}.b.eu .cor.sim{color:#e11d62}
+.b{position:relative}.b:has(.cor){padding-right:72px;min-height:44px}.b .lapis{right:38px!important}.b.ed{outline:3px dashed #ffb400;outline-offset:2px}.b .cor{top:50%;right:6px;margin-top:-15px;width:30px;height:30px;padding:6px;color:inherit}.b .cor svg{width:18px;height:18px}.b .cor.sim{color:#ff9dbb}.b.eu .cor.sim{color:#e11d62}
 </style>
 <div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
 <div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
 
 <style>
 #tec{background:var(--pn);border-radius:28px 28px 0 0;display:flex;flex-direction:column;min-height:0;box-shadow:0 -4px 24px #0000001a}
+@media(orientation:portrait){#app.let{grid-template-rows:auto minmax(0,1fr) minmax(0,2.5fr)}}
+#letras{overflow-y:auto}#app.let #dica{min-height:44px}#app.let #teclas{min-height:150px}#app.let #teclas button{min-height:30px}
 #modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 12px 6px;background:light-dark(#f1eef7,#1c1f33);border-radius:18px;padding:4px}
 #modos button{border-radius:14px;color:var(--fraco);font-weight:800;font-size:14px;line-height:1.1;display:grid;justify-items:center;gap:2px;padding:5px 0}
 #modos img{width:26px;height:26px;object-fit:contain}
@@ -51,7 +54,10 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #modos [aria-pressed=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 4px #0003}
 #aviso{margin:0 12px 6px;padding:4px 6px 4px 14px;background:#ffd84d;color:#2b2a3d;border-radius:16px;display:flex;align-items:center;gap:10px;min-height:44px}#aviso span{flex:1;line-height:1.2}#aviso button{background:#2b2a3d;color:#fff;padding:0 14px}
 #linha{display:flex;gap:6px;margin:0 12px 6px}
-#linha>div{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;display:flex;align-items:center;gap:6px;padding:2px 12px;overflow-x:auto;font-size:26px;font-weight:800;white-space:nowrap}
+#linha{align-items:flex-end}
+#linha>div{flex:1;min-height:56px;max-height:98px;border:2px solid var(--linha);border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:0 8px;padding:12px 14px;overflow-y:auto;font-size:22px;line-height:28px;font-weight:800;overflow-wrap:anywhere;scroll-behavior:smooth}
+#linha>div:has(img){padding:4px 12px}
+#txt{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:12px 14px;font-size:22px;line-height:28px;font-weight:800;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}#txt::placeholder{font-size:16px;color:var(--fraco)}
 #linha img{width:44px;height:44px;object-fit:contain;flex:none}#linha em{font:inherit;font-size:16px;color:var(--fraco)}
 #linha button{width:56px;min-height:56px;display:grid;place-items:center;background:light-dark(#f1eef7,#3b4060)}
 #linha #manda{background:var(--azul)}
@@ -78,19 +84,20 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #extra{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#extra button{border:2px solid var(--linha)}
 #eu{flex:1;overflow-y:auto;padding:0 12px 14px}
 #eu form{display:flex;gap:6px;position:sticky;top:0;background:var(--pn);padding-bottom:10px}
-#msg{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:0 14px;-webkit-user-select:text;user-select:text}
+#msg{flex:1;min-height:56px;border:2px solid var(--linha);border-radius:18px;background:none;padding:14px 14px;-webkit-user-select:text;user-select:text}
+#eu form{align-items:flex-end}#eu form button{min-height:56px}
 #eu form button{background:var(--azul);color:#fff;font-weight:800;padding:0 18px}
 #rapidas{display:flex;flex-wrap:wrap;gap:8px}#rapidas button{background:light-dark(#e8efff,#3b4060);padding:6px 16px;font-weight:800}
 </style>
 <section id="tec">
 <div id="modos"><button data-modo="favoritos">Favoritos</button><button data-modo="figuras">Figuras</button><button data-modo="letras">Letras</button><button data-modo="eu">Frases</button></div>
 <div id="aviso" role="status" hidden><span></span><button></button></div>
-<div id="linha"><div id="frase"></div>
+<div id="linha"><div id="frase"></div><textarea id="txt" class="cresce" rows="1" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva aqui" placeholder="Escreva aqui"></textarea>
 <button id="apaga" aria-label="Apagar"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h15v16H10L3 14zM14 11l6 6M20 11l-6 6"/></svg></button>
 <button id="manda" aria-label="Falar e enviar"><svg width="28" height="28" viewBox="0 0 28 28" fill="#fff"><path d="M3 4l22 10L3 24l3-8.500 10-1.500-10-1.500z"/></svg></button></div>
 <div id="figuras" style="display:contents"><nav id="pastas" aria-label="Pastas"></nav><div id="grade"></div></div>
 <div id="letras"><div id="dica"></div><div id="teclas"></div><div id="extra"><button id="ordem"></button><button id="acento"></button><button id="espaco">Espaço</button></div></div>
-<div id="eu"><form id="envia"><input id="msg" autocomplete="off" aria-label="Escreva para ele" placeholder="Escreva para ele"><button>Dizer</button></form><div id="rapidas"></div></div>
+<div id="eu"><form id="envia"><textarea id="msg" class="cresce" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Escreva para ele" placeholder="Escreva para ele"></textarea><button>Dizer</button></form><div id="rapidas"></div></div>
 </section></div>
 
 <style>
@@ -103,7 +110,7 @@ dialog button{background:light-dark(#e8efff,#3b4060);padding:0 18px;font-weight:
 dialog .p{background:var(--azul);color:#fff}dialog .x{background:light-dark(#ffe3e0,#5a2a33)}
 dialog label{display:grid;gap:4px;margin:12px 0}
 dialog label.l{display:flex;align-items:center;gap:12px;min-height:44px;margin:2px 0}dialog .l input{width:24px;height:24px;accent-color:var(--azul);flex:none}
-dialog input:not([type=checkbox],[type=range]),dialog select{width:100%;min-height:48px;border:2px solid var(--linha);border-radius:14px;padding:8px 12px;background:var(--pn)}
+dialog textarea,dialog input:not([type=checkbox],[type=range]),dialog select{width:100%;min-height:48px;border:2px solid var(--linha);border-radius:14px;padding:8px 12px;background:var(--pn)}
 dialog input[type=range]{accent-color:var(--azul);height:32px}
 dialog ::file-selector-button{border:0;border-radius:10px;background:var(--azul);color:#fff;font:inherit;padding:4px 12px;margin-right:10px}
 .f{display:flex;flex-wrap:wrap;gap:8px}
@@ -122,7 +129,7 @@ dialog #icones button{padding:6px;min-height:56px;background:none;border:3px sol
 <dialog id="conf" aria-labelledby="cft"><div><img id="cfi" alt=""><h2 id="cft"></h2><p id="cfn"></p><div class="cfb"><button id="cfc">Cancelar</button><button id="cfs"></button></div></div></dialog>
 <dialog id="fr" aria-labelledby="frt"><div class="top"><h2 id="frt"></h2><button data-fecha>Fechar</button></div><div>
 <div id="prev"></div>
-<label>O que a página fala<input id="ffala" maxlength="140" autocomplete="off" placeholder="Quero ligar para a vovó"></label>
+<label>O que a página fala<textarea id="ffala" class="cresce" rows="1" maxlength="140" autocomplete="off" placeholder="Quero ligar para a vovó"></textarea></label>
 <label>Nome curto no cartão<input id="fcurto" maxlength="18" autocomplete="off" placeholder="Vovó"></label>
 <label>Desenho<input id="fbusca" autocomplete="off" placeholder="Procurar: vovó, telefone, casa"></label>
 <div id="icones"></div>
@@ -180,6 +187,7 @@ const KEY='falacomigo.v1';
 let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false,tema:'claro',minhas:[],fav:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!S.leitura){S.leitura=1;if(!S.voz||S.voz==='gravada'||S.voz==='dora')S.voz='auto'}
+S.txt??='';if(S.frase.some(i=>i.x!=null)){S.txt=S.frase.map(i=>i.x||'').join(' ').trim();S.frase=[]}
 if(!S.chat){S.chat=1;S.pasta='Falas';S.modo='figuras';S.frase=[]}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{return false}};
 
@@ -249,10 +257,14 @@ function diz(partes){ // partes: palavras, '#A' para o nome da letra, ou {som} g
 // ---------- conversa
 function chat(){
   $('limpar').hidden=!S.conversa.length;
-  $('chat').innerHTML=S.conversa.map((m,i)=>`<button class="b ${m.de==='eu'?'eu':'ele'}" data-i="${i}">${(m.f||[]).map(id=>id&&acha(id)).filter(Boolean).slice(0,6).map(img).join('')}<span>${esc(m.t)}</span>${m.esc?`<span class="cor${S.fav.includes(salvaDe(m)?.id)?' sim':''}" data-sf="${i}">${CORACAO}</span>`:''}</button>`).join('')||`<div id="vazio"><img alt="" src="${esc(desenho('oi'))}"><br>Toque numa figura para falar</div>`;
+  $('chat').innerHTML=S.conversa.map((m,i)=>`<button class="b ${m.de==='eu'?'eu':'ele'}${m.h===editando?' ed':''}" data-i="${i}">${(m.f||[]).map(id=>id&&acha(id)).filter(Boolean).slice(0,6).map(img).join('')}<span>${esc(m.t)}</span>${m.esc?`<span class="cor${S.fav.includes(salvaDe(m)?.id)?' sim':''}" data-sf="${i}">${CORACAO}</span><span class="cor lapis" data-ed="${i}">${LAPIS}</span>`:''}</button>`).join('')||`<div id="vazio"><img alt="" src="${esc(desenho('oi'))}"><br>Toque numa figura para falar</div>`;
   $('chat').scrollTop=1e6;
 }
-const poe=(de,t,f,p,esc)=>{S.conversa.push({de,t,f,p,h:Date.now(),...(esc&&{esc:1})});S.conversa=S.conversa.slice(-100);salva();chat()};
+const LAPIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4.800L16.500 3.900a1.800 1.800 0 0 1 2.600 0l1 1a1.800 1.800 0 0 1 0 2.600L8.800 18.800z"/></svg>';
+let editando=null;
+const poe=(de,t,f,p,esc)=>{
+  if(esc&&editando){const m=S.conversa.find(x=>x.h===editando);editando=null;aviso('');if(m){Object.assign(m,{t,f,p});salva();return chat()}}
+  S.conversa.push({de,t,f,p,h:Date.now(),...(esc&&{esc:1})});S.conversa=S.conversa.slice(-100);salva();chat()};
 // texto escrito vira frase salva: AS MAIÚSCULAS do teclado ficam normais, e o desenho vem das palavras
 const limpa=t=>{const x=t===t.toUpperCase()?t.toLowerCase():t;return x[0].toUpperCase()+x.slice(1)};
 const salvaDe=m=>S.minhas.find(w=>norm(w.f)===norm(m.t));
@@ -266,7 +278,14 @@ function salvaEscrita(m){
     S.fav=[...S.fav,w.id];salva();figuras();chat();
     aviso('Salva nos Favoritos.','Mudar',()=>{aviso('');abreFrase(w)},6000)});
 }
-$('chat').onclick=e=>{const sf=e.target.closest('[data-sf]');if(sf)return salvaEscrita(S.conversa[sf.dataset.sf]);
+function volta(m){ // traz o texto do balão de volta para onde foi escrito
+  editando=m.h;edita=menu=false;clearTimeout(lendo);cala();
+  if(m.de==='eu'){$('msg').value=m.t;rasc(m.t);S.frase=[];modo('eu');cresce($('msg'));$('eu').scrollTop=0;$('msg').focus()}
+  else{S.txt=m.t;modo('letras');foca(m.t.length)}
+  figuras();chat();aviso('Corrija e envie de novo.','Cancelar',paraEdicao);
+}
+function paraEdicao(){if(!editando)return;editando=null;S.txt='';$('msg').value='';rasc('');cresce($('msg'));aviso('');frase();chat()}
+$('chat').onclick=e=>{const le=e.target.closest('[data-ed]');if(le)return volta(S.conversa[le.dataset.ed]);const sf=e.target.closest('[data-sf]');if(sf)return salvaEscrita(S.conversa[sf.dataset.sf]);
   const b=e.target.closest('[data-i]');if(!b)return;const m=S.conversa[b.dataset.i],w=m.f?.length===1&&acha(m.f[0]);diz(w?.som&&m.p?.length>1?[m.p[0],{som:w.som}]:(m.p||[m.t]).map(p=>typeof p==='string'?p:m.t))};
 
 // ---------- teclado de figuras
@@ -328,16 +347,22 @@ function falaLivre(p){
 // ---------- linha de escrita
 const pt=i=>i.x??acha(i.id)?.t??'';
 function frase(){
-  S.frase=S.frase.filter(i=>i.x!=null||acha(i.id));
-  $('frase').innerHTML=S.frase.map(i=>i.x!=null?`<span>${esc(i.x)}</span>`:img(acha(i.id))).join('')||`<em>${S.modo==='letras'?'Escreva aqui':'Toque nas figuras'}</em>`;
-  $('frase').scrollLeft=1e5;dicas();salva();
+  S.frase=S.frase.filter(i=>acha(i.id));const L=S.modo==='letras';
+  $('frase').hidden=L;$('txt').hidden=!L;
+  $('frase').innerHTML=S.frase.map(i=>img(acha(i.id))).join('')||'<em>Toque nas figuras</em>';
+  if(L){if($('txt').value!==S.txt)$('txt').value=S.txt;cresce($('txt'))}
+  $('frase').scrollTop=1e5;dicas();salva();
 }
 $('frase').onclick=()=>{if(S.frase.length)diz([S.frase.map(pt).join(' ')])};
-$('manda').onclick=()=>{clearTimeout(lendo);if(!S.frase.length)return;
-  const um=S.frase.length===1&&S.frase[0].x&&todas().find(w=>norm(w.t)===norm(S.frase[0].x));
-  const t=S.frase.map((i,n)=>n&&i.id?pt(i).toLowerCase():pt(i)).join(' ');
-  diz([t]);poe('ele',t,um?[um.id]:S.frase.map(i=>i.id).filter(Boolean),[t],1);S.frase=[];frase()};
-$('apaga').onclick=()=>{clearTimeout(lendo);const l=S.frase.at(-1);if(l?.x?.length>1){l.x=l.x.slice(0,-1);l.fim=0}else S.frase.pop();frase()};
+$('manda').onclick=()=>{clearTimeout(lendo);
+  if(S.modo==='letras'){const t=S.txt.trim().replace(/\s+/g,' ');if(!t)return;
+    const um=todas().find(w=>norm(w.t)===norm(t));S.txt='';diz([t]);poe('ele',t,um?[um.id]:[],[t],1);return frase()}
+  if(!S.frase.length)return;
+  const t=S.frase.map((i,n)=>n?pt(i).toLowerCase():pt(i)).join(' ');
+  diz([t]);poe('ele',t,S.frase.map(i=>i.id),[t],1);S.frase=[];frase()};
+$('apaga').onclick=()=>{clearTimeout(lendo);
+  if(S.modo!=='letras'){S.frase.pop();return frase()}
+  const x=$('txt'),a=x.selectionStart,b=x.selectionEnd;if(a!==b)poeTexto('',a,b);else if(a)poeTexto('',a-1,a)};
 
 // ---------- letras
 let acentos=false,lendo;
@@ -347,21 +372,33 @@ function teclas(){
   $('teclas').innerHTML=[...L].map(c=>`<button data-l="${c}"${/[AEIOU]/.test(norm(c).toUpperCase())?' class="v"':''}>${c}</button>`).join('');
   $('ordem').textContent=S.ordem==='abc'?'QWERTY':'ABC';$('acento').textContent=acentos?'Letras':'Ã É 1 2';
 }
-$('teclas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const c=b.dataset.l,l=S.frase.at(-1);
-  if(l?.x!=null&&!l.fim)l.x+=c;else S.frase.push({x:c});
-  pisca(b);frase();
+// campo de verdade: dá para segurar, selecionar, copiar, colar e pôr o cursor no meio do texto
+const X=$('txt');
+function foca(n){X.focus({preventScroll:true});X.setSelectionRange(n,n)}
+function poeTexto(t,a=X.selectionStart,b=X.selectionEnd){X.setRangeText(t,a,b,'end');S.txt=X.value;const fim=X.selectionStart===X.value.length;frase();foca(X.selectionStart);if(fim)X.scrollTop=1e5}
+// palavra onde está o cursor: [início, fim, texto]
+function palavra(){const v=X.value,c=X.selectionStart,a=v.slice(0,c).search(/\S+$/),i=a<0?c:a,f=c+(v.slice(c).match(/^\S+/)?.[0].length||0);return [i,f,v.slice(i,f)]}
+const limpaP=p=>p.replace(/[.,!?;:]+$/,'');
+function leDepois(){clearTimeout(lendo);lendo=setTimeout(()=>{const p=limpaP(palavra()[2]);if(S.modo==='letras'&&p.length>1)diz([p])},S.letra?1200:600)}
+$('teclas').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const c=b.dataset.l,min=/\p{Ll}/u.test(S.txt);
+  poeTexto(min?c.toLowerCase():c);pisca(b);
   // depois de uma pausa curta, lê a palavra inteira que está escrita
-  const p=S.frase.at(-1).x,k='#'+(c==='Ç'?c:norm(c).toUpperCase());clearTimeout(lendo);
-  if(S.letra||p.length===1)diz([k]);
-  if(p.length>1)lendo=setTimeout(()=>{if(S.modo==='letras'&&S.frase.at(-1)?.x===p)diz([p])},S.letra?1200:600)};
+  const p=palavra()[2];clearTimeout(lendo);
+  if(S.letra||p.length===1)diz(['#'+(c==='Ç'?c:norm(c).toUpperCase())]);
+  if(p.length>1)leDepois()};
+X.oninput=e=>{S.txt=X.value;frase();if(!/paste|drop/i.test(e.inputType||''))leDepois()};
+X.onclick=X.onkeyup=()=>dicas();
+X.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('manda').click()}};
+// tocar no teclado da página não tira o cursor do campo
+for(const k of['teclas','extra','apaga','dica'])$(k).addEventListener('mousedown',e=>e.preventDefault());
 $('ordem').onclick=()=>{S.ordem=S.ordem==='abc'?'qwerty':'abc';acentos=false;teclas();salva()};
 $('acento').onclick=()=>{acentos=!acentos;teclas()};
-$('espaco').onclick=()=>{clearTimeout(lendo);const l=S.frase.at(-1);if(l?.x&&!l.fim){l.fim=1;diz([l.x]);frase()}};
+$('espaco').onclick=()=>{clearTimeout(lendo);const p=limpaP(palavra()[2]),c=X.selectionStart;if(!S.txt||/\s$/.test(X.value.slice(0,c)))return;poeTexto(' ');if(p)diz([p])};
 function dicas(){
-  const l=S.frase.at(-1),q=l?.x&&!l.fim?norm(l.x):'';
+  const q=S.modo==='letras'?norm(palavra()[2]):'';
   $('dica').innerHTML=(q?todas().filter(w=>norm(w.t).startsWith(q)).slice(0,8):[]).map(w=>`<button data-id="${esc(w.id)}">${img(w)}${esc(w.t)}</button>`).join('')||`<p>${q?'Continue escrevendo':'As figuras aparecem quando você escreve'}</p>`;
 }
-$('dica').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;clearTimeout(lendo);const w=acha(b.dataset.id);S.frase.pop();S.frase.push({x:w.t.toUpperCase(),fim:1});frase();diz([w.som?{som:w.som}:w.t])};
+$('dica').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;clearTimeout(lendo);const w=acha(b.dataset.id),[i,f]=palavra(),min=/\p{Ll}/u.test(S.txt);poeTexto((min?w.t.toLowerCase():w.t.toUpperCase())+(X.value[f]===' '?'':' '),i,f);diz([w.som?{som:w.som}:w.t])};
 
 // ---------- o adulto fala no mesmo chat, com figuras das palavras
 const IR={'Você quer comer?':'Comer','Hora de comer.':'Comer','Você quer brincar?':'Brincar','Como você está?':'Sentir','Onde dói?':'Dor','Aonde você quer ir?':'Lugares','Vamos sair?':'Lugares','Quer brincar comigo?':'Brincar','Está com fome?':'Comer','Está com sede?':'Comer','Você está triste?':'Sentir','Quem é?':'Pessoas'};
@@ -376,20 +413,23 @@ function adulto(t,esc){
 }
 $('rapidas').innerHTML=PERGUNTAS.map(q=>`<button>${esc(q)}</button>`).join('');
 $('rapidas').onclick=e=>{const b=e.target.closest('button');if(b)adulto(b.textContent)};
+const cresce=e=>{e.style.height='auto';e.style.height=e.scrollHeight+(e.offsetHeight-e.clientHeight)+'px'};
 const rasc=v=>{try{v?localStorage.setItem(KEY+'.msg',v):localStorage.removeItem(KEY+'.msg')}catch{}};
-$('envia').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';rasc('');$('msg').blur();adulto(t,1)}};
-$('msg').oninput=()=>rasc($('msg').value);
+$('envia').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim().replace(/\s+/g,' ');if(t){$('msg').value='';cresce($('msg'));rasc('');$('msg').blur();adulto(t,1)}};
+$('msg').oninput=()=>{rasc($('msg').value);cresce($('msg'))};
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('envia').requestSubmit()}};
 try{$('msg').value=localStorage.getItem(KEY+'.msg')||''}catch{}
+requestAnimationFrame(()=>cresce($('msg')));
 
 // ---------- telas e avisos
 let some;
 function aviso(t,b,f,ms){clearTimeout(some);const a=$('aviso');a.hidden=!t;if(!t)return;a.firstChild.textContent=t;a.lastChild.hidden=!b;a.lastChild.textContent=b||'';a.lastChild.onclick=f;if(ms)some=setTimeout(()=>a.hidden=true,ms)}
 function modo(m){S.modo=m;$('figuras').style.display=m==='figuras'?'contents':'none';$('letras').hidden=m!=='letras';$('eu').hidden=m!=='eu';$('linha').hidden=!(m==='letras'||m==='figuras'&&S.montar&&!edita);
-  marca();frase()}
+  $('app').classList.toggle('let',m==='letras');marca();frase();if(m==='letras')$('chat').scrollTop=1e6}
 function marca(){const f=S.pasta==='Favoritos'&&!menu,m=S.modo==='figuras'&&f?'favoritos':S.modo;$('pastas').hidden=f;$('grade').style.borderTop=f?'2px solid var(--linha)':'';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m))}
 for(const [m,d] of Object.entries({figuras:'feliz',favoritos:'gostei',letras:'_abc',eu:'segredo'}))document.querySelector(`[data-modo=${m}]`).insertAdjacentHTML('afterbegin',`<img alt="" src="${esc(desenho(d))}">`);
 const fimEdita=()=>{edita=menu=false;aviso('');figuras();modo(S.modo)};
-$('modos').onclick=e=>{const b=e.target.closest('[data-modo]')?.dataset.modo;if(!b)return;
+$('modos').onclick=e=>{const b=e.target.closest('[data-modo]')?.dataset.modo;if(!b)return;paraEdicao();
   const m=b==='favoritos'?'figuras':b;menu=false;
   if(m==='figuras'){if(S.pasta!=='Favoritos')S.ultima=S.pasta;S.pasta=b==='favoritos'?'Favoritos':S.ultima||'Falas'}
   if(m!==S.modo)S.frase=[];
@@ -418,9 +458,9 @@ $('todas').onclick=()=>{S.off=[];figuras();salva();$('painel').close()};
 $('poucas').onclick=()=>{S.off=Object.entries(PASTAS).filter(([p])=>p!=='Falas').flatMap(([,l])=>l.slice(6).map(w=>w.id));salva();$('painel').close();modo('figuras');figuras()};
 $('editar').onclick=()=>{edita=true;$('painel').close();modo('figuras');figuras();aviso('Toque numa figura para mudar.','Pronto',fimEdita)};
 function limparChat(){
-  if(!S.conversa.length&&!S.frase.length)return;
-  const c=S.conversa,f=S.frase;clearTimeout(lendo);cala();S.conversa=[];S.frase=[];salva();chat();frase();
-  aviso('Conversa limpa.','Desfazer',()=>{S.conversa=[...c,...S.conversa].slice(-100);if(!S.frase.length)S.frase=f;salva();chat();frase();aviso('')},6000);
+  if(!S.conversa.length&&!S.frase.length&&!S.txt)return;
+  paraEdicao();const c=S.conversa,f=S.frase,x=S.txt;clearTimeout(lendo);cala();S.conversa=[];S.frase=[];S.txt='';salva();chat();frase();
+  aviso('Conversa limpa.','Desfazer',()=>{S.conversa=[...c,...S.conversa].slice(-100);if(!S.frase.length)S.frase=f;S.txt||=x;salva();chat();frase();aviso('')},6000);
 }
 $('limpar').onclick=limparChat;
 $('limpa').onclick=()=>{limparChat();$('painel').close()};
@@ -470,14 +510,14 @@ function abreFrase(w){
   fr=w?{...w}:{id:null,d:'segredo'};
   $('frt').textContent=w?'Mudar frase':'Nova frase';$('ffala').value=w?.f||'';$('fcurto').value=w?.t||'';
   $('fbusca').value=$('ffoto').value=$('fsom').value='';$('fdiz').textContent='';$('ftira').hidden=!w;$('ffav').checked=!w||S.fav.includes(w.id);
-  mostraFrase();icones();$('fr').showModal();
+  mostraFrase();icones();$('fr').showModal();cresce($('ffala'));
 }
-$('ffala').oninput=$('fcurto').oninput=mostraFrase;$('fbusca').oninput=icones;
+$('ffala').oninput=()=>{cresce($('ffala'));mostraFrase()};$('fcurto').oninput=mostraFrase;$('fbusca').oninput=icones;
 $('icones').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d){fr.d=d;delete fr.foto;$('ffoto').value='';mostraFrase();$('icones').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d))}};
 $('ffoto').onchange=async e=>{const f=e.target.files[0];if(f)try{fr.foto=await lerFoto(f);mostraFrase();icones()}catch{$('fdiz').textContent='Não consegui abrir essa foto. Tente outra, em JPG ou PNG.'}};
 $('fouve').onclick=()=>{const t=$('ffala').value.trim();if(t)falaLivre([t])};
 $('fsalva').onclick=async()=>{
-  const f=$('ffala').value.trim(),a=$('fsom').files[0],erro=m=>$('fdiz').textContent=m;
+  const f=$('ffala').value.trim().replace(/\s+/g,' '),a=$('fsom').files[0],erro=m=>$('fdiz').textContent=m;
   if(!f)return erro('Escreva a frase que a página vai falar.');
   const n={...fr,f,t:$('fcurto').value.trim()||f.slice(0,18)};
   if(a){if(a.size>600000)return erro('Som muito grande. Grave até uns 10 segundos.');

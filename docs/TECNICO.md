@@ -58,6 +58,10 @@ Tudo fica no `localStorage`, na chave `falacomigo.v1`: conversa (últimas 100 me
 
 Limpar os dados do navegador apaga tudo, e não há cópia de segurança. O limite costuma ser de cerca de 5 MB.
 
+## Campo de texto
+
+`#txt` é um `<textarea>` com `inputmode="none"`: o teclado do celular não abre, e o menu de colar e selecionar continua sendo o do sistema. `poeTexto()` insere na posição do cursor e `palavra()` devolve a palavra onde ele está. Em navegadores antigos, sem suporte a `inputmode`, o teclado do celular pode abrir.
+
 ## Limites conhecidos
 
 - Navegadores embutidos em aplicativos podem não ter leitura em voz alta.
