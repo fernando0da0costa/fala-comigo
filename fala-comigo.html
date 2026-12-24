@@ -6,8 +6,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
 <style>
 /* Conversa em cima, teclado de figuras embaixo. Cada pasta tem uma cor. */
-:root{color-scheme:light dark;--bg:light-dark(#ffeebf,#1c1f33);--sol:light-dark(#ffe39b,#262a45);--pn:light-dark(#fff,#272b42);--ink:light-dark(#2b2a3d,#f3f2fb);--fraco:light-dark(#686579,#b9b8d0);--linha:light-dark(#ebe7f2,#3b4060);--azul:#2563eb;--k:#2563eb}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffeebf,#1c1f33);--sol:light-dark(#ffe39b,#262a45);--pn:light-dark(#fff,#272b42);--ink:light-dark(#2b2a3d,#f3f2fb);--fraco:light-dark(#686579,#b9b8d0);--linha:light-dark(#ebe7f2,#3b4060);--azul:#2563eb;--k:#2563eb}
+/* claro é o padrão; o escuro é escolhido em Ajustes */
+:root[data-tema=escuro]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -18,7 +19,7 @@ button{border:0;border-radius:16px;min-height:44px;cursor:pointer;background:non
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:grid;grid-template:auto minmax(0,1fr) minmax(0,1.45fr)/minmax(0,1fr)}
 @media(orientation:landscape) and (min-width:640px){#app{grid-template:auto minmax(0,1fr)/minmax(0,2fr) minmax(0,3fr)}#tec{grid-row:1/3;grid-column:2;border-radius:28px 0 0 28px!important}}
-</style></head><body><div id="app">
+</style><script>try{if(JSON.parse(localStorage.getItem('falacomigo.v1')||'{}').tema==='escuro')document.documentElement.dataset.tema='escuro'}catch{}</script></head><body><div id="app">
 
 <style>
 header{display:flex;align-items:center;gap:10px;padding:8px 14px}
@@ -103,6 +104,8 @@ dialog input:not([type=checkbox],[type=range]),dialog select{width:100%;min-heig
 dialog input[type=range]{accent-color:var(--azul);height:32px}
 dialog ::file-selector-button{border:0;border-radius:10px;background:var(--azul);color:#fff;font:inherit;padding:4px 12px;margin-right:10px}
 .f{display:flex;flex-wrap:wrap;gap:8px}
+dialog .tema{display:grid;grid-template-columns:1fr 1fr;gap:8px}dialog .tema button{min-height:56px;border:3px solid transparent}
+dialog .tema [data-t=claro]{background:#ffeebf;color:#2b2a3d}dialog .tema [data-t=escuro]{background:#1c1f33;color:#fff}dialog .tema [aria-pressed=true]{border-color:var(--azul);box-shadow:0 0 0 2px var(--pn) inset}
 #fimg{display:block;width:120px;height:120px;object-fit:contain;border-radius:20px;margin:0 auto}
 dialog li{margin:8px 0}dialog ul{padding-left:20px}dialog a{color:light-dark(#1d4fc4,#9dbbff)}dialog p{margin:8px 0}dialog small{font-size:14px}
 </style>
@@ -116,6 +119,8 @@ dialog li{margin:8px 0}dialog ul{padding-left:20px}dialog a{color:light-dark(#1d
 <div class="f"><button id="guarda" class="p">Salvar</button><button id="tira" class="x"></button></div>
 </div></dialog>
 <dialog id="painel" aria-labelledby="pt"><div class="top"><h2 id="pt">Ajustes</h2><button data-fecha>Fechar</button></div><div>
+<h3>Cor da tela</h3>
+<div class="tema" id="tema" role="group" aria-label="Cor da tela"><button data-t="claro">Claro</button><button data-t="escuro">Escuro</button></div>
 <h3>Figuras</h3>
 <div class="f"><button id="editar" class="p">Editar figuras</button><button id="poucas">Começar com poucas</button><button id="todas">Mostrar todas</button></div>
 <label>Tamanho<select id="tam"><option value="78">Pequeno</option><option value="96">Médio</option><option value="140">Grande</option></select></label>
@@ -469,7 +474,7 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // ---------- estado (fica só neste navegador; mesma chave das versões anteriores)
 const KEY='falacomigo.v1';
-let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false};
+let S={modo:'figuras',pasta:'Falas',frase:[],off:[],fotos:[],troca:{},conversa:[],vel:.9,tam:96,ordem:'abc',voz:'auto',letra:false,montar:false,tema:'claro'};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!S.leitura){S.leitura=1;if(!S.voz||S.voz==='gravada'||S.voz==='dora')S.voz='auto'}
 if(!S.chat){S.chat=1;S.pasta='Falas';S.modo='figuras';S.frase=[]}
@@ -645,6 +650,8 @@ A.onpointerup=A.onpointerleave=A.onpointercancel=()=>{clearTimeout(seg);A.classL
 A.oncontextmenu=e=>e.preventDefault();
 A.onclick=e=>{if(e.detail===0&&!$('painel').open)abre();else if(!abriu)aviso('Segure o botão Ajustes por um segundo.','',null,2500)};
 document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function tema(){document.documentElement.dataset.tema=S.tema;$('tema').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tema))}
+$('tema').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){S.tema=t;tema();salva()}};tema();
 $('vel').value=S.vel;$('tam').value=S.tam;$('letra').checked=S.letra;$('tom').checked=S.tom!==false;$('montar').checked=S.montar;
 $('voz').onchange=e=>{S.voz=e.target.value;muda=false;falhas=0;salva();diz(['Eu quero banana'])};
 $('vel').onchange=e=>{S.vel=+e.target.value;salva()};

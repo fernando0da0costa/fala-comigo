@@ -12,6 +12,7 @@ Chat falante com figuras, em português do Brasil, para crianças autistas não 
 - Teclado de letras que lê a palavra inteira e sugere figuras
 - 44 frases prontas para o adulto, além de texto livre
 - Tom de voz que muda conforme a emoção
+- Tela clara (padrão) ou escura, em Ajustes
 - Troca de nome, foto e som de cada figura, e criação de figuras novas
 - Sem cadastro: conversa, fotos e ajustes ficam no navegador do aparelho
 
