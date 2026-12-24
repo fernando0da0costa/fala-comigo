@@ -21,13 +21,23 @@ Chat falante com figuras, em português do Brasil, para crianças autistas não 
 
 ## Como usar
 
-**Pela internet:** https://fernando0da0costa.github.io/fala-comigo/
+### 👉 [Página de instalação](https://fernando0da0costa.github.io/fala-comigo/instalar.html)
 
-**Como aplicativo:** abra o endereço acima no Chrome e toque em **Instalar**. No iPhone, use o Safari: **Compartilhar → Adicionar à Tela de Início**. Depois da primeira abertura, funciona sem internet.
+| Jeito | Para quem | Como |
+|---|---|---|
+| **Instalar** | Uso diário no celular, tablet ou computador | Veja os passos abaixo |
+| **Abrir pelo link** | Testar ou usar de vez em quando | https://fernando0da0costa.github.io/fala-comigo/ |
+| **Baixar** | Computador sem internet, pen drive | Na [página de instalação](https://fernando0da0costa.github.io/fala-comigo/instalar.html), clique em **Baixar** e abra o arquivo no Chrome |
 
-**Sem internet e sem servidor:** baixe o arquivo [fala-comigo.html](fala-comigo.html) e abra no Chrome com dois cliques. Está tudo dentro dele: figuras, letras e voz de reserva.
+**Instalar no Android ou no computador:** abra o link no Chrome, toque no menu de três pontos e escolha **Instalar aplicativo** ou **Adicionar à tela inicial**.
 
-O `index.html` também abre direto, desde que os arquivos `.js` estejam na mesma pasta.
+**Instalar no iPhone ou iPad:** abra o link no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+
+Abra uma vez com internet. Depois disso, o aplicativo funciona sem ela.
+
+**Atenção:** cada jeito pode guardar os dados em separado. Escolha um antes de cadastrar fotos e favoritos.
+
+<img src="docs/qrcode.png" width="170" alt="QR code da página de instalação">
 
 ## Documentação
 

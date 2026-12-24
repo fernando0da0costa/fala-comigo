@@ -16,6 +16,8 @@ A página é uma forma de **comunicação alternativa**: figuras, letras e voz d
 
 ## Preparar a página
 
+Links para guardar: [abrir](https://fernando0da0costa.github.io/fala-comigo/) e [instalar ou baixar](https://fernando0da0costa.github.io/fala-comigo/instalar.html).
+
 1. Abra no Chrome ou no Safari, no aparelho que vai ficar com a criança.
 2. Instale como aplicativo: segure **Ajustes** por 1 segundo e toque em **Instalar**. No iPhone, use **Compartilhar → Adicionar à Tela de Início** e só depois cadastre fotos e favoritos, porque o aplicativo guarda os dados separado do Safari.
 3. Segure **Ajustes** por 1 segundo e toque em **Testar a voz**.
