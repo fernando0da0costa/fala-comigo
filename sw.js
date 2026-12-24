@@ -1,6 +1,6 @@
 // Guarda o aplicativo no aparelho para abrir sem internet.
 // VERSAO é escrita por gerar-arquivo-unico.py e muda sempre que um arquivo muda.
-const VERSAO = "c5f609754d";
+const VERSAO = "1ebc90ab08";
 const NOME = "fala-comigo-" + VERSAO;
 const ARQUIVOS = ["./", "simbolos.js", "voz.js", "voz-audio.js", "app.webmanifest", "icones/icone-192.png", "icones/icone-512.png"];
 const FONTES = "fala-comigo-fontes";

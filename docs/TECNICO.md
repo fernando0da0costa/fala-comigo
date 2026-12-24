@@ -71,7 +71,7 @@ O campo fica em `#meio`, junto do chat, para o teclado não mudar de lugar quand
 - `app.webmanifest` tem o nome, as cores e os ícones de `icones/`.
 - `sw.js` guarda os arquivos no aparelho e serve sempre a mesma versão completa, para não misturar arquivos novos e antigos.
 - **Depois de qualquer mudança, rode `python3 gerar-arquivo-unico.py`.** Ele troca `VERSAO` no `sw.js`. Sem isso, quem já abriu o site continua vendo a versão antiga.
-- Se ninguém tocou na tela ainda, a versão nova entra na hora. Se já está em uso, aparece o aviso **Atualizar**.
+- Se ninguém tocou na tela ainda, a versão nova entra na hora. Se já está em uso, o aviso fica no sininho do topo, sem interromper.
 - Um arquivo novo que precise funcionar sem internet deve entrar na lista `ARQUIVOS`.
 
 ## Limites conhecidos

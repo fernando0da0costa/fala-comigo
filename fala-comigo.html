@@ -33,6 +33,7 @@ header img{width:40px;height:40px}
 h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #adulto,#limpar{position:relative;overflow:hidden;background:var(--pn);padding:0 14px;font-weight:800}
 @media(max-width:380px){h1{font-size:18px}#adulto,#limpar{padding:0 10px}}
+#sino{position:relative;flex:none;width:44px;padding:10px;color:var(--fraco)}#sino svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#sino::after{content:"";position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#e11d62;border:2px solid var(--bg)}#sino.visto::after{display:none}
 #adulto i{position:absolute;inset:0;background:var(--azul);opacity:.3;transform:scaleX(0);transform-origin:left}
 #adulto.seg i{transform:none;transition:transform 1s linear}
 #meio{display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 88% 108%,var(--sol) 0 38%,transparent 38.3%)}
@@ -46,7 +47,7 @@ h1{font-size:22px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
 #vazio{margin:auto;text-align:center;color:var(--fraco);max-width:20em}#vazio img{width:84px}
 .b{position:relative}.b:has(.cor){padding-right:72px;min-height:44px}.b .lapis{right:38px!important}.b.ed{outline:3px dashed #ffb400;outline-offset:2px}.b .cor{top:50%;right:6px;margin-top:-15px;width:30px;height:30px;padding:6px;color:inherit}.b .cor svg{width:18px;height:18px}.b .cor.sim{color:#ff9dbb}.b.eu .cor.sim{color:#e11d62}
 </style>
-<div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
+<div><header><img id="logo" alt=""><h1>Fala comigo</h1><button id="sino" hidden aria-label="Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500a2.200 2.200 0 0 0 4 0"/></svg></button><button id="limpar">Limpar</button><button id="adulto" aria-label="Ajustes, segure um segundo"><i></i>Ajustes</button></header></div>
 <div id="meio"><div id="chat" aria-live="polite"><p style="text-align:center">Carregando as figuras</p></div>
 <div id="aviso" role="status" hidden><span></span><button></button></div>
 <div id="linha"><div id="frase"></div><textarea id="txt" class="cresce" rows="1" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva aqui" placeholder="Escreva aqui"></textarea>
@@ -133,10 +134,12 @@ dialog li{margin:8px 0}dialog ul{padding-left:20px}dialog a{color:light-dark(#1d
 dialog #icones button{padding:6px;min-height:56px;background:none;border:3px solid transparent}#icones img{width:100%;height:38px;object-fit:contain;display:block}dialog #icones [aria-pressed=true]{border-color:var(--azul);background:light-dark(#e8efff,#3b4060)}
 #prev{display:flex;align-items:center;gap:14px}#prev .c{width:110px;flex:none;--k:#db2777;min-height:104px}#prev .b{animation:none;font-size:17px;flex:1 1 0;max-width:none;flex-wrap:nowrap;align-self:center}#prev .b:last-child img{width:40px;height:40px}#prev .b img{width:40px;height:40px}
 .cor{position:absolute;top:2px;right:2px;width:26px;height:26px;padding:5px;color:light-dark(#8d879c,#9a9cba)}.cor[data-fav]{cursor:pointer}.cor svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.cor.sim{color:#e11d62}.cor.sim svg{fill:currentColor}
-#conf{width:min(340px,88vw);text-align:center}#conf>div{padding:22px 20px}#cfi{width:96px;height:96px;object-fit:contain;border-radius:14px}#conf h2{font-size:22px;margin:10px 0 2px}#cfn{font-size:18px;margin:4px 0 18px;overflow-wrap:anywhere}.cfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cfb button{min-height:54px;padding:0 8px}
+#conf{width:min(340px,88vw);text-align:center}#conf>div{padding:22px 20px}#cfi{width:96px;height:96px;object-fit:contain;border-radius:14px}#conf h2{font-size:22px;margin:10px 0 2px}#cfn{font-size:18px;margin:4px 0 18px;overflow-wrap:anywhere}#avl section{border-top:1px solid var(--linha);padding:14px 0}#avl section:first-child{border:0;padding-top:0}#avl h3{margin:0}
+.cfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cfb button{min-height:54px;padding:0 8px}
 .vz{grid-column:1/-1;margin:4px 0;color:var(--fraco)}
 .nova i{position:absolute;inset:0;border-radius:20px;background:var(--k);opacity:.25;transform:scaleY(0);transform-origin:bottom}.nova.seg i{transform:none;transition:transform 1s linear}
 </style>
+<dialog id="avisos" aria-labelledby="avt"><div class="top"><h2 id="avt">Avisos</h2><button data-fecha>Fechar</button></div><div id="avl"></div></dialog>
 <dialog id="conf" aria-labelledby="cft"><div><img id="cfi" alt=""><h2 id="cft"></h2><p id="cfn"></p><div class="cfb"><button id="cfc">Cancelar</button><button id="cfs"></button></div></div></dialog>
 <dialog id="fr" aria-labelledby="frt"><div class="top"><h2 id="frt"></h2><button data-fecha>Fechar</button></div><div>
 <div id="prev"></div>
@@ -884,7 +887,7 @@ if(!PASTAS[S.pasta]&&S.pasta!=='Favoritos')S.pasta='Falas';if(!['figuras','letra
 // ---------- aplicativo: instalar, abrir sem internet e atualizar. Só no site; o arquivo aberto do disco não instala
 const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const noSite=self===top&&(location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator;
-let convite=null,mexeu=false;
+let convite=null,mexeu=false,versao=null;
 addEventListener('pointerdown',()=>mexeu=true,{once:true,capture:true});
 function instalar(){
   $('inst').hidden=instalado||!noSite;$('instb').hidden=!convite;
@@ -892,11 +895,18 @@ function instalar(){
     :/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.'
     :'No Chrome, abra o menu de três pontos e toque em Instalar aplicativo ou Adicionar à tela inicial.';
 }
-async function pedeInstalar(){const c=convite;if(!c)return;convite=null;aviso('');await c.prompt();await c.userChoice;instalar()}
+// sininho: só aparece quando há aviso, e nunca abre sozinho
+const avisos=()=>[versao&&{id:'versao',h:'Versão nova',p:'Leva um instante. A conversa e as figuras continuam aqui.',b:'Atualizar',f:versao},
+  convite&&!S.semconvite&&{id:'instalar',h:'Instalar como aplicativo',p:'Fica com ícone na tela do aparelho e funciona sem internet.',b:'Instalar',f:pedeInstalar,n:()=>{S.semconvite=1;salva()}}].filter(Boolean);
+let vistos=[];
+function sino(){const A=avisos();$('sino').hidden=!A.length;$('sino').classList.toggle('visto',A.every(a=>vistos.includes(a.id)));
+  $('avl').innerHTML=A.map((a,i)=>`<section><h3>${a.h}</h3><p>${a.p}</p><div class="f"><button class="p" data-a="${i}">${a.b}</button>${a.n?`<button data-n="${i}">Agora não</button>`:''}</div></section>`).join('');
+  $('avl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return A[b.dataset.a].f();A[b.dataset.n].n();sino();if(!avisos().length)$('avisos').close()}}
+$('sino').onclick=()=>{sino();$('avisos').showModal();vistos=avisos().map(a=>a.id);$('sino').classList.add('visto')};
+async function pedeInstalar(){const c=convite;if(!c)return;convite=null;$('avisos').close();await c.prompt();await c.userChoice;instalar();sino()}
 $('instb').onclick=pedeInstalar;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;instalar();
-  if(!S.convidou){S.convidou=1;salva();aviso('Quer instalar como aplicativo?','Instalar',pedeInstalar,15000)}});
-addEventListener('appinstalled',()=>{convite=null;$('inst').hidden=true;aviso('Instalado. Procure o ícone na tela do aparelho.','',null,5000)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;instalar();sino()});
+addEventListener('appinstalled',()=>{convite=null;$('inst').hidden=true;sino()});
 instalar();
 if(noSite){
   if(instalado)navigator.storage?.persist?.().catch(()=>{});
@@ -904,7 +914,7 @@ if(noSite){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi){foi=true;location.reload()}});
   navigator.serviceWorker.register('sw.js').then(r=>{
     // ninguém tocou ainda: atualiza na hora. Se já está em uso, pergunta, para não cortar a conversa
-    const nova=w=>{if(!navigator.serviceWorker.controller)return;const vai=()=>w.postMessage('atualizar');mexeu?aviso('Tem uma versão nova.','Atualizar',vai):vai()};
+    const nova=w=>{if(!navigator.serviceWorker.controller)return;const vai=()=>w.postMessage('atualizar');if(mexeu){versao=vai;sino()}else vai()};
     if(r.waiting)nova(r.waiting);
     r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')nova(w)})});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
